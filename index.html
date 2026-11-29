@@ -1,5107 +1,2659 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <meta name="theme-color" content="#0b0d11">
-
 <title>iDea Thit Digital Solution | CRM System</title>
-
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2311151f'/%3E%3Ccircle cx='34' cy='27' r='8.5' fill='%23ff5a1f'/%3E%3Cpath d='M34 9V15M19 15L24 20M49 15L44 20' stroke='%23ff5a1f' stroke-width='4.8' stroke-linecap='round'/%3E%3Cpath d='M25 43L42 33V82H25V43Z' fill='%23ff5a1f'/%3E%3Cpath d='M47 27H84L73 40H59V71L47 82V27Z' fill='%23ffffff'/%3E%3C/svg%3E">
-
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffffff'/%3E%3Ccircle cx='34' cy='28' r='8' fill='%23ff5a1f'/%3E%3Cpath d='M34 11V16M21 16L25 20M47 16L43 20' stroke='%23ff5a1f' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M25 46L41 32V74H47V84H25V46Z' fill='%23ff5a1f'/%3E%3Cpath d='M45 24H63L47 40H42A13 13 0 0 0 45 24Z' fill='%23111318'/%3E%3Cpath d='M65 24H84L70 38H65V24Z' fill='%23111318'/%3E%3Cpath d='M51 48L65 34V70L51 84V48Z' fill='%23111318'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23ffffff'/%3E%3Ccircle cx='34' cy='28' r='8' fill='%23ff5a1f'/%3E%3Cpath d='M34 11V16M21 16L25 20M47 16L43 20' stroke='%23ff5a1f' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M25 46L41 32V74H47V84H25V46Z' fill='%23ff5a1f'/%3E%3Cpath d='M45 24H63L47 40H42A13 13 0 0 0 45 24Z' fill='%23111318'/%3E%3Cpath d='M65 24H84L70 38H65V24Z' fill='%23111318'/%3E%3Cpath d='M51 48L65 34V70L51 84V48Z' fill='%23111318'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-
 :root{
-
   font-family:Inter,'Noto Sans Myanmar',system-ui,-apple-system,"Segoe UI",sans-serif;
-
   --bg:#07090e;
-
   --panel:rgba(19,23,32,.86);
-
   --panel-solid:#141822;
-
   --panel2:#1b202d;
-
   --table-bg:#11151f;
-
   --table-head:#171c28;
-
   --table-hover:rgba(255,90,31,.07);
-
   --line:rgba(255,255,255,.08);
-
   --line-strong:rgba(255,255,255,.16);
-
   --text:#f4f6fb;
-
   --muted:#94a0b8;
-
   --accent:#ff5a1f;
-
   --accent-2:#ff8049;
-
   --accent-soft:rgba(255,90,31,.15);
-
   --accent-glow:rgba(255,90,31,.34);
-
   --green:#34d399;
-
   --red:#fb7185;
-
   --amber:#fbbf24;
-
   --blue:#60a5fa;
-
   color:var(--text);
-
   background:var(--bg);
-
 }
-
 *{box-sizing:border-box}
-
 body{
-
   margin:0;
-
   background-color:#07090e;
-
   background-image:
-
     radial-gradient(ellipse 75% 50% at 88% -8%, rgba(255,90,31,.22), transparent 58%),
-
     radial-gradient(ellipse 60% 45% at 8% 12%, rgba(99,102,241,.14), transparent 55%),
-
     radial-gradient(ellipse 55% 45% at 50% 105%, rgba(16,185,129,.10), transparent 58%),
-
     linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
-
     linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
-
   background-size:100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-
   background-attachment:fixed;
-
 }
-
 button,input,select,textarea{font:inherit}
-
 button{cursor:pointer}
-
 button:disabled{opacity:.42;cursor:not-allowed}
 
-
-
 .it-logo-lockup{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:inherit;flex-shrink:0;min-width:max-content}
-
 .it-logo-mark{
-
   width:42px;height:42px;border-radius:12px;flex-shrink:0;
-
-  background:linear-gradient(145deg,#1b202c,#0d1017);
-
-  border:1px solid rgba(255,90,31,.42);
-
-  box-shadow:0 8px 20px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08);
-
+  background:#ffffff;
+  border:1px solid rgba(255,90,31,.45);
+  box-shadow:0 8px 20px rgba(0,0,0,.35);
   display:grid;place-items:center;
-
 }
-
 .it-wordmark{display:flex;flex-direction:column;line-height:1.15;flex-shrink:0}
-
 .it-wordmark-main{font-size:18px;font-weight:900;letter-spacing:-.02em;color:#ffffff;white-space:nowrap;display:inline-block;-webkit-text-fill-color:#ffffff}
-
 .it-wordmark-main .brand-accent{color:var(--accent) !important;-webkit-text-fill-color:var(--accent) !important}
-
 :root[data-theme="light"] .sidebar .it-wordmark-main{color:#0f172a !important;-webkit-text-fill-color:#0f172a !important}
-
 .it-wordmark-sub{font-size:9px;font-weight:700;letter-spacing:2.3px;color:var(--muted);margin-top:3px;text-transform:uppercase;white-space:nowrap}
 
-
-
 .shell{max-width:1700px;margin:auto;display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
-
 .sidebar{
-
   background:rgba(12,15,22,.90);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
-
   border-right:1px solid var(--line);padding:20px 15px;display:flex;flex-direction:column;gap:16px;
-
   position:sticky;top:0;height:100vh;overflow-y:auto;
-
 }
-
 .sidebar-tag{
-
   padding:9px 12px;border-radius:11px;
-
   background:linear-gradient(135deg,rgba(255,90,31,.14),rgba(255,90,31,.04));
-
   border:1px solid rgba(255,90,31,.28);
-
   font-size:11px;font-weight:700;color:#ffa582;letter-spacing:.3px;
-
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-
 }
-
 .nav{display:grid;gap:6px}
-
 .nav button{
-
   width:100%;background:transparent;color:#b8c2d6;border:1px solid transparent;text-align:left;
-
   padding:10px 12px;border-radius:12px;font-size:13px;font-weight:500;
-
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-
   transition:all .18s cubic-bezier(.22,1,.36,1);min-width:0;
-
 }
-
 .nav button .nav-label{display:flex;align-items:center;gap:8px;min-width:0;line-height:1.45}
-
 .nav-count{
-
   font-size:11px;font-weight:800;padding:2px 8px;border-radius:99px;
-
   background:rgba(255,255,255,.08);color:var(--muted);flex-shrink:0;
-
 }
-
 .nav button.active .nav-count{background:var(--accent);color:#fff}
-
 .nav button:hover{background:rgba(255,255,255,.05);color:#fff;transform:translateX(2px)}
-
 .nav button.active{
-
   background:linear-gradient(90deg, rgba(255,90,31,.22), rgba(255,90,31,.04));
-
   color:#ffffff;font-weight:700;border-color:rgba(255,90,31,.4);
-
   box-shadow:0 6px 18px rgba(255,90,31,.14), inset 3px 0 0 var(--accent);
-
 }
-
 .side-foot{margin-top:auto;font-size:12px;color:var(--muted);display:grid;gap:9px}
-
 .side-cta{
-
   display:block;text-align:center;padding:11px 12px;border-radius:11px;
-
   background:linear-gradient(135deg,var(--accent),var(--accent-2));
-
   color:#ffffff;font-weight:800;text-decoration:none;font-size:12.5px;
-
   box-shadow:0 8px 22px var(--accent-glow);
-
 }
-
-
 
 .main{min-width:0;padding:20px 24px 54px}
-
 .top{
-
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-
   margin-bottom:18px;flex-wrap:wrap;padding:13px 18px;border-radius:18px;
-
   background:rgba(19,23,32,.84);border:1px solid var(--line);backdrop-filter:blur(18px);
-
 }
-
 h1{font-size:20px;font-weight:800;margin:0;line-height:1.4}
-
 h2{font-size:16px;font-weight:750;margin:0 0 12px;display:flex;align-items:center;gap:8px;line-height:1.45}
-
 h3{font-size:14px;font-weight:700;margin:0 0 10px;line-height:1.45}
-
 p{margin:0}
-
 .muted{color:var(--muted)}
-
 .pill{
-
   background:rgba(52,211,153,.14);color:#6ee7b7;border:1px solid rgba(52,211,153,.35);
-
   border-radius:99px;padding:6px 11px;font-size:11px;font-weight:700;white-space:nowrap;
-
   display:inline-flex;align-items:center;gap:6px;
-
 }
-
 .pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399}
 
-
-
 .top-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
-
 .ctrl-pill{
-
   display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 11px;
-
   border-radius:10px;border:1px solid var(--line-strong);background:var(--panel2);
-
   color:inherit;font-size:12px;font-weight:600;max-width:100%;
-
 }
-
 .ctrl-pill select{border:0;background:transparent;padding:0;font-size:12px;outline:0;cursor:pointer;color:inherit;max-width:210px}
-
 .icon-toggle{
-
   height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--line-strong);
-
   background:var(--panel2);color:inherit;display:inline-flex;align-items:center;
-
   justify-content:center;gap:5px;font-size:12.5px;font-weight:600;white-space:nowrap;
-
 }
-
 .icon-toggle:hover,.ctrl-pill:hover{border-color:var(--accent)}
 
-
-
 .branch-pill{
-
   display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 10px;
-
   border-radius:10px;border:1px solid rgba(255,90,31,.4);
-
   background:rgba(255,90,31,.12);color:var(--text);font-size:12px;font-weight:700;
-
 }
-
 .branch-pill select{border:0;background:transparent;padding:0;font-size:12px;font-weight:700;outline:0;cursor:pointer;color:inherit}
-
 .branch-manage-btn{border:0;background:var(--accent);color:#ffffff;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:700}
 
-
-
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-
 .metric,.panel{
-
   background:linear-gradient(165deg,rgba(24,29,40,.92),rgba(15,18,26,.97));
-
   border:1px solid var(--line);border-radius:18px;padding:18px 20px;min-width:0;
-
   box-shadow:0 14px 34px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.05);
-
 }
-
 .metric small{color:var(--muted);font-weight:600;font-size:12px;display:block;line-height:1.45}
-
 .metric strong{display:block;font-size:22px;font-weight:800;margin-top:6px;color:#fff;overflow-wrap:anywhere}
-
 .metric span.sub-hint{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
 
-
-
 .section{margin-top:16px}
-
 .toolbar{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:14px;align-items:center}
-
 .input,select,textarea{
-
   border:1px solid var(--line-strong);background:#0e1118;color:var(--text);
-
   border-radius:11px;padding:9px 12px;min-width:0;font-size:13px;line-height:1.5;
-
 }
-
 .input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-
 .search{flex:1;min-width:190px}
 
-
-
 .btn{
-
   border:1px solid var(--line-strong);border-radius:11px;padding:9px 13px;
-
   color:var(--text);background:var(--panel2);font-weight:600;font-size:12.5px;
-
   line-height:1.35;white-space:nowrap;
-
   transition:transform .15s ease, border-color .15s ease, filter .15s ease;
-
 }
-
 .btn:hover:not(:disabled){transform:translateY(-1px);border-color:rgba(255,255,255,.28)}
-
 .btn.primary{
-
   background:linear-gradient(135deg,var(--accent),var(--accent-2));
-
   border-color:var(--accent);color:#ffffff;font-weight:800;
-
   box-shadow:0 6px 20px var(--accent-glow);
-
 }
-
 .btn.success{background:rgba(52,211,153,.15);color:#6ee7b7;border-color:rgba(52,211,153,.38)}
-
 .btn.danger{background:rgba(251,113,133,.14);color:#fda4af;border-color:rgba(251,113,133,.35)}
-
 .btn.small{font-size:11.5px;padding:6px 10px;border-radius:8px}
 
-
-
-/* Bulk Bar */
-
-.bulk-bar{
-
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
-
-  padding:10px 14px;border-radius:12px;margin-bottom:12px;
-
-  background:rgba(255,90,31,.14);border:1px solid rgba(255,90,31,.4);
-
-}
-
-
-
 /* Active 4-Stage Kanban Board */
-
 .kanban-board{
-
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:start;
-
 }
-
 .kanban-col{
-
   background:rgba(14,17,25,.88);border:1px solid var(--line);border-radius:16px;
-
   padding:12px;min-width:0;overflow:hidden;display:flex;flex-direction:column;gap:10px;
-
 }
-
 .kanban-col-head{
-
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-
   padding:6px 6px 10px;border-bottom:1px solid var(--line);min-width:0;
-
 }
-
 .kanban-col-title{
-
   display:flex;align-items:center;gap:7px;font-weight:800;font-size:13px;
-
   min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-
 }
-
 .col-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
-
 .col-count{
-
   background:var(--panel2);border:1px solid var(--line-strong);color:var(--text);
-
   border-radius:99px;padding:2px 8px;font-size:11px;font-weight:800;flex-shrink:0;
-
 }
-
 .kanban-cards{display:flex;flex-direction:column;gap:10px;min-height:90px}
-
 .lead-card{
-
   background:linear-gradient(160deg,rgba(29,35,48,.94),rgba(18,22,31,.98));
-
   border:1px solid var(--line);border-radius:14px;padding:12px;
-
   min-width:0;overflow:hidden;cursor:pointer;
-
   transition:transform .16s ease, border-color .16s ease, box-shadow .16s ease;
-
 }
-
 .lead-card:hover{
-
   transform:translateY(-2px);border-color:var(--accent);
-
   box-shadow:0 10px 24px rgba(0,0,0,.32);
-
 }
-
 .lead-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:6px;min-width:0}
-
 .lead-name{
-
   font-weight:800;font-size:13.5px;color:#fff;line-height:1.4;
-
   min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-
 }
-
 .lead-card-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}
-
 .mini-edit-btn{
-
   border:1px solid var(--line-strong);background:var(--panel2);color:var(--text);
-
   border-radius:7px;padding:3px 7px;font-size:11px;font-weight:700;line-height:1.2;
-
 }
-
 .mini-edit-btn:hover{border-color:var(--accent);color:var(--accent)}
-
 .lead-phone-row{
-
   display:flex;align-items:center;justify-content:space-between;gap:6px;
-
   margin-top:5px;font-size:11.5px;color:var(--muted);min-width:0;
-
 }
-
 .quick-comm-group{display:inline-flex;gap:4px;flex-shrink:0}
-
 .qcomm-btn{
-
   border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);
-
   border-radius:6px;padding:2px 6px;font-size:10.5px;font-weight:700;line-height:1.25;
-
 }
-
 .qcomm-btn:hover{border-color:var(--accent);background:var(--accent-soft);color:#fff}
-
 .lead-course-box{
-
   margin-top:8px;padding:7px 9px;border-radius:10px;
-
   background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
-
   min-width:0;
-
 }
-
 .lead-program{font-size:12px;font-weight:700;color:var(--text);line-height:1.4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
 .lead-batch{font-size:11px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
 .lead-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;min-width:0}
-
 .lead-card-foot{
-
   display:flex;align-items:center;justify-content:space-between;gap:6px;
-
   margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.06);
-
   min-width:0;flex-wrap:wrap;
-
 }
-
 .lead-outcome-bar{display:flex;gap:5px;margin-top:8px}
-
 .lead-outcome-bar .btn{flex:1;padding:5px 7px;font-size:11px;text-align:center}
 
-
-
 .badge{
-
   display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:99px;
-
   font-size:10.5px;font-weight:700;line-height:1.35;max-width:100%;
-
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-
 }
-
 .badge.green{background:rgba(52,211,153,.15);color:#34d399;border:1px solid rgba(52,211,153,.32)}
-
 .badge.amber{background:rgba(251,191,36,.15);color:#fbbf24;border:1px solid rgba(251,191,36,.32)}
-
 .badge.red{background:rgba(251,113,133,.15);color:#fb7185;border:1px solid rgba(251,113,133,.32)}
-
 .badge.blue{background:rgba(96,165,250,.15);color:#60a5fa;border:1px solid rgba(96,165,250,.32)}
-
 .badge.purple{background:rgba(167,139,250,.16);color:#c4b5fd;border:1px solid rgba(167,139,250,.35)}
-
 .badge.orange{background:rgba(255,90,31,.16);color:#ffa582;border:1px solid rgba(255,90,31,.35)}
-
 .badge.gray{background:rgba(148,163,184,.15);color:#cbd5e1;border:1px solid rgba(148,163,184,.28)}
 
-
+/* Bulk Bar */
+.bulk-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;
+  border-radius:12px;background:var(--accent-soft);border:1px solid rgba(255,90,31,.4);
+  margin-bottom:12px;
+}
 
 /* Tables */
-
-.table-wrap{overflow:auto;border-radius:14px;border:1px solid var(--line);background:var(--table-bg)}
-
-.table{border-collapse:collapse;width:100%;min-width:820px;background:var(--table-bg)}
-
-.table th,.table td{
-
+.table-wrap{{overflow:auto;border-radius:14px;border:1px solid var(--line);background:var(--table-bg)}}
+.table{{border-collapse:collapse;width:100%;min-width:820px;background:var(--table-bg)}}
+.table th,.table td{{
   text-align:left;border-bottom:1px solid var(--line);padding:12px 14px;
-
   font-size:12.5px;vertical-align:middle;line-height:1.5;
-
-}
-
-.table th{
-
+}}
+.table th{{
   color:var(--muted);font-weight:700;background:var(--table-head);
-
   text-transform:uppercase;font-size:11px;letter-spacing:.4px;white-space:nowrap;
-
-}
-
-.table tbody tr:hover{background:var(--table-hover)}
-
-.table tbody tr:last-child td{border-bottom:0}
-
-.table .nowrap{white-space:nowrap}
-
-.table .amt-cell{white-space:nowrap;font-weight:800;color:var(--accent)}
-
-.table .action-cell{white-space:nowrap}
-
-.empty{padding:30px 12px;text-align:center;color:var(--muted);font-size:12.5px}
-
-
+}}
+.table tbody tr:hover{{background:var(--table-hover)}}
+.table tbody tr:last-child td{{border-bottom:0}}
+.table .nowrap{{white-space:nowrap}}
+.table .amt-cell{{white-space:nowrap;font-weight:800;color:var(--accent)}}
+.table .action-cell{{white-space:nowrap}}
+.empty{{padding:30px 12px;text-align:center;color:var(--muted);font-size:12.5px}}
 
 /* Dashboard & Calendar */
-
 .overview-split{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}
-
 .bar{display:flex;align-items:center;gap:10px;margin:10px 0}
-
 .bar label{width:130px;font-size:12px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
 .bar-track{flex:1;height:9px;background:var(--panel2);border-radius:99px;overflow:hidden}
-
 .bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:99px}
-
 .bar strong{font-size:12px;width:105px;text-align:right;white-space:nowrap}
 
-
-
 .cal-box{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px}
-
 .cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-
 .cal-head strong{font-size:13px;font-weight:800}
-
 .cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
-
 .cal-dow{font-size:10px;font-weight:700;color:var(--muted);padding:4px 0;text-transform:uppercase}
-
 .cal-day{
-
   border:1px solid transparent;background:rgba(255,255,255,.03);color:var(--text);
-
   border-radius:8px;padding:5px 2px;font-size:11.5px;display:flex;flex-direction:column;
-
   align-items:center;justify-content:center;min-height:38px;line-height:1.15;
-
 }
-
 :root[data-theme="light"] .cal-day{background:#ffffff;border-color:#e2e8f0}
-
 .cal-day.empty{background:transparent;border-color:transparent;cursor:default}
-
 .cal-day.has-data{border-color:rgba(255,90,31,.35);background:rgba(255,90,31,.09)}
-
 .cal-day small{font-size:8.5px;color:var(--accent);font-weight:700;margin-top:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-
 .cal-day.in-range{background:rgba(255,90,31,.20);border-color:rgba(255,90,31,.32)}
-
 .cal-day.range-start,.cal-day.range-end,.cal-day.selected{
-
   background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;border-color:var(--accent);font-weight:800;
-
 }
-
 .cal-day.range-start small,.cal-day.range-end small,.cal-day.selected small{color:#fff}
-
 .cal-day.today{box-shadow:inset 0 0 0 1px var(--green)}
-
 .cal-hint{font-size:11px;color:var(--muted);margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
 
-
-
 /* Slide-Over Drawer & Modals */
-
 .overlay{position:fixed;inset:0;background:rgba(6,8,12,.82);backdrop-filter:blur(8px);z-index:110;display:grid;place-items:center;padding:16px}
-
 .drawer-overlay{position:fixed;inset:0;background:rgba(6,8,12,.68);backdrop-filter:blur(5px);z-index:105;display:flex;justify-content:flex-end}
-
 .drawer{
-
-  width:min(550px, 100vw);height:100vh;overflow-y:auto;
-
+  width:min(560px, 100vw);height:100vh;overflow-y:auto;
   background:linear-gradient(165deg,#1b202c,#11151f);
-
   border-left:1px solid var(--line-strong);padding:22px;display:flex;flex-direction:column;gap:14px;
-
 }
-
 .dialog{
-
   background:linear-gradient(165deg,#1b202c,#121620);
-
   border:1px solid var(--line-strong);border-radius:20px;
-
   max-width:580px;width:100%;max-height:92vh;overflow:auto;padding:22px;
-
   box-shadow:0 26px 64px rgba(0,0,0,.6);
-
 }
-
 .dialog-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
-
 .dialog-header h2{margin:0}
-
 .fieldrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-
 .field{display:grid;gap:5px}
-
 .field label{font-size:11.5px;font-weight:600;color:var(--muted);line-height:1.4}
-
 .field input,.field select,.field textarea{width:100%}
-
-.inline-add-row{display:flex;gap:6px;align-items:center}
-
-.inline-add-row select{flex:1}
-
+.inline-select-add{display:flex;gap:6px;align-items:center}
+.inline-select-add select{flex:1}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
-
 .hidden{display:none!important}
-
 .dup-warn{
-
   padding:9px 12px;border-radius:10px;font-size:12px;line-height:1.45;
-
   background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.38);color:#fde68a;
-
 }
-
-
 
 .activity-item{
-
   padding:10px 12px;border-radius:11px;background:rgba(255,255,255,.03);
-
   border:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;align-items:center;
-
 }
-
 .activity-item b{font-size:12.5px;display:block;color:#fff}
-
 .activity-item small{font-size:11px;color:var(--muted);display:block;margin-top:2px;line-height:1.4}
 
-
+.toast{
+  position:fixed;right:20px;bottom:20px;z-index:140;
+  background:#142820;border:1px solid #34d399;
+  padding:12px 16px;border-radius:12px;color:#ecfdf5;font-weight:600;font-size:13px;
+  max-width:90vw;box-shadow:0 12px 28px rgba(0,0,0,.4);
+}
 
 /* Printable Quotation Sheet */
-
-.print-sheet{
-
-  background:#ffffff;color:#111827;padding:24px;border-radius:12px;
-
-  border:1px solid #e2e8f0;font-size:13px;line-height:1.6;
-
+.quote-sheet{
+  background:#ffffff;color:#0f172a;border-radius:14px;padding:22px;
+  border:1px solid #cbd5e1;display:grid;gap:14px;
 }
-
-.print-sheet-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #ff5a1f;padding-bottom:12px;margin-bottom:14px}
-
-.print-sheet-table{width:100%;border-collapse:collapse;margin:14px 0}
-
-.print-sheet-table th,.print-sheet-table td{border-bottom:1px solid #e5e7eb;padding:8px;text-align:left}
-
-.print-sheet-table th{background:#f8fafc;font-size:11px;text-transform:uppercase;color:#475569}
-
-
-
-.toast{
-
-  position:fixed;right:20px;bottom:20px;z-index:140;
-
-  background:#142820;border:1px solid #34d399;
-
-  padding:12px 16px;border-radius:12px;color:#ecfdf5;font-weight:600;font-size:13px;
-
-  max-width:90vw;box-shadow:0 12px 28px rgba(0,0,0,.4);
-
-}
-
-
 
 /* Intro Screen */
-
 .intro-screen{
-
   position:fixed;inset:0;z-index:95;overflow-y:auto;
-
   background-color:#07090e;
-
   background-image:
-
     radial-gradient(circle at 18% 15%, rgba(255,90,31,.24), transparent 44%),
-
     radial-gradient(circle at 84% 22%, rgba(99,102,241,.16), transparent 45%),
-
     linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-
     linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-
   background-size:100% 100%, 100% 100%, 42px 42px, 42px 42px;
-
   color:#f4f6fb;transition:opacity .3s ease,transform .3s ease,visibility .3s;
-
 }
-
 .intro-screen.dismissed{opacity:0;transform:translateY(-8px);visibility:hidden;pointer-events:none}
-
 .intro-container{max-width:1160px;margin:0 auto;padding:24px 20px 56px}
-
 .intro-topbar{
-
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-
   padding:12px 18px;border-radius:16px;background:rgba(19,23,32,.85);
-
   border:1px solid rgba(255,255,255,.1);margin-bottom:28px;
-
 }
-
 .intro-hero{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center;margin-bottom:28px}
-
 .intro-hero h1{font-size:clamp(25px,3.6vw,40px);font-weight:900;line-height:1.3;margin:0 0 12px;color:#fff}
-
 .intro-hero p{font-size:14px;line-height:1.75;color:#b8c2d6;margin-bottom:20px}
-
 .intro-card{background:rgba(20,24,34,.9);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:20px;display:grid;gap:10px}
-
 .intro-item{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;background:rgba(255,255,255,.03)}
-
 .intro-item b{display:block;font-size:13px;color:#fff;margin-bottom:2px}
-
 .intro-item span{display:block;font-size:11.5px;color:var(--muted);line-height:1.5}
-
 .biz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-
 .biz-card{
-
   background:rgba(22,27,38,.92);border:1px solid rgba(255,255,255,.1);border-radius:16px;
-
   padding:16px;text-align:left;color:#f4f6fb;display:flex;flex-direction:column;gap:8px;
-
   transition:all .16s ease;
-
 }
-
 .biz-card:hover,.biz-card.active{border-color:var(--accent);transform:translateY(-2px)}
-
 .biz-card b{font-size:15px}
-
 .biz-card small{color:var(--muted);font-size:12px;line-height:1.5}
-
 .biz-card-go{margin-top:auto;padding-top:6px;font-size:12px;font-weight:700;color:var(--accent)}
 
 
+/* Flexible Logo Variables & Variants */
+:root{
+  --logo-bg:#ffffff;
+  --logo-i:#ff5a1f;
+  --logo-t:#111318;
+  --logo-border:rgba(255,90,31,.45);
+  --logo-radius:12px;
+}
+:root[data-theme="dark"][data-logo-variant="adaptive"]{
+  --logo-bg:#141925;
+  --logo-i:var(--accent);
+  --logo-t:#f8fafc;
+  --logo-border:rgba(255,255,255,.16);
+}
+:root[data-theme="light"][data-logo-variant="adaptive"]{
+  --logo-bg:#ffffff;
+  --logo-i:var(--accent);
+  --logo-t:#111318;
+  --logo-border:rgba(15,23,42,.14);
+}
+:root[data-logo-variant="badge"]{
+  --logo-bg:#ffffff;
+  --logo-i:var(--accent);
+  --logo-t:#111318;
+  --logo-border:rgba(255,90,31,.45);
+  --logo-radius:12px;
+}
+:root[data-logo-variant="monochrome"]{
+  --logo-bg:transparent;
+  --logo-i:var(--accent);
+  --logo-t:var(--text);
+  --logo-border:transparent;
+  --logo-radius:10px;
+}
+.it-logo-mark{
+  width:42px;height:42px;border-radius:var(--logo-radius);flex-shrink:0;
+  background:var(--logo-bg);
+  border:1px solid var(--logo-border);
+  box-shadow:0 8px 20px rgba(0,0,0,.18);
+  display:grid;place-items:center;overflow:hidden;
+}
+.it-logo-mark img.custom-logo-img{width:100%;height:100%;object-fit:contain;padding:4px}
 
-/* Light Theme */
-
+/* Flexible Theme System (Dark / Light / Auto System) */
+body, .sidebar, .top, .metric, .panel, .kanban-col, .lead-card, .drawer, .dialog, .input, select, textarea, .btn, .ctrl-pill, .icon-toggle, .cal-box, .cal-day, .activity-item, .intro-screen, .intro-topbar, .intro-card, .biz-card {
+  transition: background-color .22s ease, color .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
 :root[data-theme="light"]{
-
+  color-scheme: light;
   --bg:#f4f6fb;--panel:#ffffff;--panel-solid:#ffffff;--panel2:#f1f5f9;
-
   --table-bg:#ffffff;--table-head:#f8fafc;--table-hover:#fff7ed;
-
   --line:#e2e8f0;--line-strong:#cbd5e1;--text:#0f172a;--muted:#64748b;
-
   --accent:#ea580c;--accent-2:#f97316;--accent-soft:rgba(234,88,12,.1);--accent-glow:rgba(234,88,12,.22);
-
   color:#0f172a;background:#f4f6fb;
-
 }
-
+:root[data-theme="dark"]{
+  color-scheme: dark;
+}
 :root[data-theme="light"] body{
-
   background-color:#f4f6fb;
-
   background-image:
-
     radial-gradient(ellipse 70% 45% at 88% -6%, rgba(249,115,22,.12), transparent 58%),
-
+    radial-gradient(ellipse 55% 40% at 10% 18%, rgba(99,102,241,.07), transparent 55%),
     linear-gradient(rgba(15,23,42,.028) 1px, transparent 1px),
-
     linear-gradient(90deg, rgba(15,23,42,.028) 1px, transparent 1px);
-
-  background-size:100% 100%, 38px 38px, 38px 38px;
-
+  background-size:100% 100%, 100% 100%, 38px 38px, 38px 38px;
 }
-
 :root[data-theme="light"] .sidebar{background:rgba(255,255,255,.95);border-color:#e2e8f0}
-
-:root[data-theme="light"] .top{background:rgba(255,255,255,.94);border-color:#e2e8f0}
-
+:root[data-theme="light"] .sidebar-tag{background:linear-gradient(135deg,#fff7ed,#ffedd5);border-color:#fdba74;color:#c2410c}
+:root[data-theme="light"] .top{background:rgba(255,255,255,.94);border-color:#e2e8f0;box-shadow:0 6px 20px rgba(15,23,42,.04)}
 :root[data-theme="light"] .it-wordmark-main,
-
 :root[data-theme="light"] .metric strong,
-
 :root[data-theme="light"] .lead-name,
-
-:root[data-theme="light"] .activity-item b{color:#0f172a}
-
+:root[data-theme="light"] .activity-item b,
+:root[data-theme="light"] .intro-hero h1,
+:root[data-theme="light"] .intro-item b,
+:root[data-theme="light"] .biz-card b{color:#0f172a !important;-webkit-text-fill-color:#0f172a !important}
+:root[data-theme="light"] .it-wordmark-main .brand-accent{color:var(--accent) !important;-webkit-text-fill-color:var(--accent) !important}
 :root[data-theme="light"] .nav button{color:#475569}
-
+:root[data-theme="light"] .nav-count{background:#e2e8f0;color:#334155}
+:root[data-theme="light"] .nav button.active .nav-count{background:var(--accent);color:#ffffff}
 :root[data-theme="light"] .nav button:hover{background:#f8fafc;color:#0f172a}
-
 :root[data-theme="light"] .nav button.active{color:#0f172a;background:linear-gradient(90deg,#fff7ed,#ffffff);border-color:#fdba74}
-
+:root[data-theme="light"] .pill{background:#dcfce7;color:#15803d;border-color:#86efac}
+:root[data-theme="light"] .ctrl-pill,
+:root[data-theme="light"] .icon-toggle{background:#f8fafc;border-color:#cbd5e1;color:#0f172a}
+:root[data-theme="light"] .branch-pill{background:#fff7ed;border-color:#fdba74;color:#0f172a}
 :root[data-theme="light"] .metric,
-
 :root[data-theme="light"] .panel,
-
 :root[data-theme="light"] .kanban-col,
-
 :root[data-theme="light"] .lead-card{background:#ffffff;border-color:#e2e8f0;box-shadow:0 6px 20px rgba(15,23,42,.04)}
-
+:root[data-theme="light"] .kanban-col{background:#f8fafc}
 :root[data-theme="light"] .lead-course-box,
-
 :root[data-theme="light"] .activity-item{background:#f8fafc;border-color:#e2e8f0}
-
+:root[data-theme="light"] .qcomm-btn,
+:root[data-theme="light"] .mini-edit-btn{background:#f1f5f9;border-color:#cbd5e1;color:#0f172a}
+:root[data-theme="light"] .qcomm-btn:hover,
+:root[data-theme="light"] .mini-edit-btn:hover{background:#fff7ed;border-color:var(--accent);color:var(--accent)}
 :root[data-theme="light"] .input,
-
 :root[data-theme="light"] select,
-
 :root[data-theme="light"] textarea{background:#ffffff;color:#0f172a;border-color:#cbd5e1}
-
 :root[data-theme="light"] .drawer,
-
 :root[data-theme="light"] .dialog{background:#ffffff;border-color:#e2e8f0;color:#0f172a}
-
+:root[data-theme="light"] .overlay{background:rgba(15,23,42,.55)}
+:root[data-theme="light"] .drawer-overlay{background:rgba(15,23,42,.45)}
+:root[data-theme="light"] .dup-warn{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+:root[data-theme="light"] .intro-screen{
+  background-color:#f4f6fb;
+  background-image:
+    radial-gradient(circle at 18% 15%, rgba(234,88,12,.12), transparent 44%),
+    radial-gradient(circle at 84% 22%, rgba(99,102,241,.08), transparent 45%),
+    linear-gradient(rgba(15,23,42,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15,23,42,.03) 1px, transparent 1px);
+  background-size:100% 100%, 100% 100%, 42px 42px, 42px 42px;
+  color:#0f172a;
+}
+:root[data-theme="light"] .intro-topbar,
+:root[data-theme="light"] .intro-card,
+:root[data-theme="light"] .biz-card{background:#ffffff;border-color:#e2e8f0;color:#0f172a;box-shadow:0 8px 24px rgba(15,23,42,.05)}
+:root[data-theme="light"] .intro-hero p{color:#475569}
+:root[data-theme="light"] .intro-item{background:#f8fafc;border:1px solid #e2e8f0}
 :root[data-theme="light"] .badge.green{background:#dcfce7;color:#15803d;border-color:#86efac}
-
 :root[data-theme="light"] .badge.amber{background:#fef3c7;color:#b45309;border-color:#fcd34d}
-
 :root[data-theme="light"] .badge.red{background:#ffe4e6;color:#be123c;border-color:#fda4af}
-
 :root[data-theme="light"] .badge.blue{background:#dbeafe;color:#1d4ed8;border-color:#93c5fd}
-
 :root[data-theme="light"] .badge.purple{background:#ede9fe;color:#6d28d9;border-color:#c4b5fd}
-
 :root[data-theme="light"] .badge.orange{background:#ffedd5;color:#c2410c;border-color:#fdba74}
-
 :root[data-theme="light"] .badge.gray{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
-
-
 
 html[lang="my"] body{font-family:'Noto Sans Myanmar',Inter,system-ui,sans-serif;line-height:1.75}
 
-
-
-@media print{
-
-  body *{visibility:hidden}
-
-  #quotePrintSheet, #quotePrintSheet *{visibility:visible}
-
-  #quotePrintSheet{position:fixed;left:0;top:0;width:100%;border:0;box-shadow:none}
-
-}
-
 @media(max-width:1260px){.kanban-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
 @media(max-width:1050px){.grid{grid-template-columns:repeat(2,1fr)}.overview-split{grid-template-columns:1fr}.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
 @media(max-width:780px){
-
   .shell{display:block}
-
   .sidebar{position:static;height:auto;padding:12px;border-right:0;border-bottom:1px solid var(--line)}
-
   .nav{display:flex;overflow-x:auto;padding-bottom:4px}
-
   .nav button{width:auto;padding:8px 11px;font-size:12px;flex-shrink:0}
-
   .side-foot,.sidebar-tag{display:none}
-
   .main{padding:14px 12px 36px}
-
   .kanban-board{grid-template-columns:1fr}
-
   .fieldrow{grid-template-columns:1fr}
-
 }
-
+@media print{
+  body *{visibility:hidden}
+  #quotePrintSheet, #quotePrintSheet *{visibility:visible}
+  #quotePrintSheet{position:fixed;inset:0;border:0;box-shadow:none}
+}
 </style>
-
 </head>
-
 <body>
 
-
-
 <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
-
-  <defs><g id="it-logo-svg">
-
-    <circle cx="34" cy="27" r="8.5" fill="var(--accent, #ff5a1f)"/>
-
-    <path d="M34 9V15M19 15L24 20M49 15L44 20" stroke="var(--accent, #ff5a1f)" stroke-width="4.8" stroke-linecap="round"/>
-
-    <path d="M25 43L42 33V82H25V43Z" fill="var(--accent, #ff5a1f)"/>
-
-    <path d="M47 27H84L73 40H59V71L47 82V27Z" fill="#ffffff"/>
-
-  </g></defs>
-
+  <defs>
+    <g id="it-logo-svg">
+      <circle cx="34" cy="28" r="8" fill="var(--logo-i, var(--accent, #ff5a1f))"/>
+      <path d="M34 11V16M21 16L25 20M47 16L43 20" stroke="var(--logo-i, var(--accent, #ff5a1f))" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M25 46L41 32V74H47V84H25V46Z" fill="var(--logo-i, var(--accent, #ff5a1f))"/>
+      <path d="M45 24H63L47 40H42A13 13 0 0 0 45 24Z" fill="var(--logo-t, #111318)"/>
+      <path d="M65 24H84L70 38H65V24Z" fill="var(--logo-t, #111318)"/>
+      <path d="M51 48L65 34V70L51 84V48Z" fill="var(--logo-t, #111318)"/>
+    </g>
+  </defs>
 </svg>
 
-
-
 <!-- Intro Screen -->
-
 <div id="introPage" class="intro-screen" role="region" aria-label="CRM Overview">
-
   <div class="intro-container">
-
     <div class="intro-topbar">
-
       <div class="it-logo-lockup">
-
-        <div class="it-logo-mark"><svg width="26" height="26" viewBox="0 0 100 100"><use href="#it-logo-svg"/></svg></div>
-
+        <div class="it-logo-mark"><svg width="28" height="28" viewBox="0 0 100 100"><use href="#it-logo-svg"/></svg></div>
         <div class="it-wordmark">
-
           <div class="it-wordmark-main"><span class="brand-accent">iDe</span>a Thit</div>
-
           <div class="it-wordmark-sub">DIGITAL SOLUTION</div>
-
         </div>
-
       </div>
-
       <div class="actions">
-
+        <button type="button" class="btn small" id="introThemeBtn" aria-label="Theme">☼ Light</button>
         <button type="button" class="btn small" id="introLangBtn">မြန်မာ / EN</button>
-
         <button type="button" class="btn primary small" id="introEnterBtn">Open CRM →</button>
-
       </div>
-
     </div>
-
-
 
     <div class="intro-hero">
-
       <div>
-
         <h1 id="introHeading">CRM Pipeline, Admissions, Follow-ups &amp; Multi-Branch</h1>
-
-        <p id="introDesc">Built for Colleges, Training Centres, B2B Businesses, Agencies, Universities, and Schools with active 4-stage pipeline, staff assignment management, installment logs, and range calendar filtering.</p>
-
+        <p id="introDesc">Built for Colleges, Training Centres, B2B Businesses, Agencies, Universities, and Schools with active 4-stage pipeline, staff management, installment tracking, and range calendar filtering.</p>
         <div class="actions" style="max-width:360px">
-
           <button type="button" class="btn primary" id="introStartBtn">Start CRM Demo</button>
-
           <a class="btn" href="https://t.me/ideathit_ai_bot" target="_blank" rel="noopener noreferrer" style="text-align:center;text-decoration:none">Contact</a>
-
         </div>
-
       </div>
-
       <div class="intro-card">
-
-        <div class="intro-item"><span>📌</span><div><b id="introF1Title">Active 4-Stage Pipeline</b><span id="introF1Desc">Focus on active leads; close Won/Lost cleanly with payment installments &amp; lost reason</span></div></div>
-
-        <div class="intro-item"><span>🎓</span><div><b id="introF2Title">Course, Batch &amp; Academic Intake</b><span id="introF2Desc">Text boxes for program/course, batch/class, and academic year/intake on schools &amp; colleges</span></div></div>
-
-        <div class="intro-item"><span>👤</span><div><b id="introF3Title">Assigned To (+ Staff Add/Edit/Remove) &amp; Bulk Assign</b><span id="introF3Desc">Manage staff from top bar, assign leads individually or in bulk, and filter via 2-click calendar</span></div></div>
-
+        <div class="intro-item"><span>📌</span><div><b id="introF1Title">Active 4-Stage Pipeline</b><span id="introF1Desc">Focus on active leads; close Won/Lost cleanly with payment history &amp; lost reason</span></div></div>
+        <div class="intro-item"><span>👤</span><div><b id="introF2Title">Assign To (Add / Edit / Remove Staff)</b><span id="introF2Desc">Manage counselors &amp; sales reps directly from header or forms with bulk assignment</span></div></div>
+        <div class="intro-item"><span>📅</span><div><b id="introF3Title">2-Click Range Calendar &amp; Overdue Alerts</b><span id="introF3Desc">Filter across all views by date range, overdue follow-ups, and duplicate phone check</span></div></div>
       </div>
-
     </div>
-
-
 
     <div class="biz-grid" id="bizGrid">
-
       <button type="button" class="biz-card" data-biz="college">
-
         <div style="font-size:26px">🎓</div><b>College</b><small>Diploma, BTEC, foundation programs &amp; intake terms</small><div class="biz-card-go">Open →</div>
-
       </button>
-
       <button type="button" class="biz-card" data-biz="training">
-
         <div style="font-size:26px">📚</div><b>Training Centre</b><small>IELTS, coding, digital marketing &amp; weekend batches</small><div class="biz-card-go">Open →</div>
-
       </button>
-
       <button type="button" class="biz-card" data-biz="b2b">
-
         <div style="font-size:26px">🏢</div><b>B2B Business</b><small>Wholesale accounts, POS/ERP inquiries &amp; proposals</small><div class="biz-card-go">Open →</div>
-
       </button>
-
       <button type="button" class="biz-card" data-biz="agency">
-
         <div style="font-size:26px">🚀</div><b>Agency</b><small>Creative, web &amp; ad campaigns with retainer scopes</small><div class="biz-card-go">Open →</div>
-
       </button>
-
       <button type="button" class="biz-card" data-biz="university">
-
         <div style="font-size:26px">🏛️</div><b>University</b><small>Undergraduate &amp; master admissions by academic year</small><div class="biz-card-go">Open →</div>
-
       </button>
-
       <button type="button" class="biz-card" data-biz="school">
-
         <div style="font-size:26px">🏫</div><b>School</b><small>Pre-IG, IGCSE &amp; primary/secondary enrollments</small><div class="biz-card-go">Open →</div>
-
       </button>
-
     </div>
-
   </div>
-
 </div>
 
-
-
 <!-- Main App -->
-
 <div class="shell">
-
   <aside class="sidebar">
-
     <div class="it-logo-lockup">
-
-      <div class="it-logo-mark"><svg width="26" height="26" viewBox="0 0 100 100"><use href="#it-logo-svg"/></svg></div>
-
+      <div class="it-logo-mark"><svg width="28" height="28" viewBox="0 0 100 100"><use href="#it-logo-svg"/></svg></div>
       <div class="it-wordmark">
-
         <div class="it-wordmark-main"><span class="brand-accent">iDe</span>a Thit</div>
-
         <div class="it-wordmark-sub">DIGITAL SOLUTION</div>
-
       </div>
-
     </div>
-
-
 
     <div class="sidebar-tag" id="sidebarTag">COLLEGE CRM · MAIN BRANCH</div>
 
-
-
     <nav class="nav" aria-label="CRM navigation">
-
       <button class="active" data-page="pipeline" id="nav-pipeline">
-
         <span class="nav-label">📌 <span id="navPipelineLbl">Pipeline</span></span>
-
         <span class="nav-count" id="cntPipeline">0</span>
-
       </button>
-
       <button data-page="leads" id="nav-leads">
-
         <span class="nav-label">👥 <span id="navLeadsLbl">Leads &amp; Customers</span></span>
-
         <span class="nav-count" id="cntLeads">0</span>
-
       </button>
-
       <button data-page="activities" id="nav-activities">
-
         <span class="nav-label">📞 <span id="navActLbl">Follow-ups</span></span>
-
         <span class="nav-count" id="cntAct">0</span>
-
       </button>
-
       <button data-page="quotations" id="nav-quotations">
-
         <span class="nav-label">📄 <span id="navQuoteLbl">Quotations</span></span>
-
         <span class="nav-count" id="cntQuote">0</span>
-
       </button>
-
       <button data-page="dashboard" id="nav-dashboard">
-
         <span class="nav-label">📊 <span id="navDashLbl">Dashboard</span></span>
-
       </button>
-
     </nav>
 
-
-
     <div class="side-foot">
-
+      <label class="ctrl-pill" style="width:100%;justify-content:space-between" title="Logo Style">
+        <span>🎨 Logo Style</span>
+        <select id="logoVariantSelect" aria-label="Logo Style">
+          <option value="adaptive">Adaptive</option>
+          <option value="badge">White Badge</option>
+          <option value="monochrome">Clean Mark</option>
+        </select>
+      </label>
       <button type="button" class="btn small" id="reopenIntroBtn">Business Models</button>
-
       <button type="button" class="btn small" id="manageTeamBtn">👤 Manage Assigned To</button>
-
       <a class="side-cta" href="https://t.me/ideathit_ai_bot" target="_blank" rel="noopener noreferrer">Get This CRM</a>
-
     </div>
-
   </aside>
 
-
-
   <main class="main">
-
     <header class="top">
-
       <h1 id="pageTitle">Pipeline</h1>
-
       <div class="top-controls">
-
         <label class="ctrl-pill">
-
           <select id="bizSelect" aria-label="Business Model">
-
             <option value="college">🎓 College</option>
-
             <option value="training">📚 Training Centre</option>
-
             <option value="b2b">🏢 B2B Business</option>
-
             <option value="agency">🚀 Agency</option>
-
             <option value="university">🏛️ University</option>
-
             <option value="school">🏫 School</option>
-
           </select>
-
         </label>
 
-
-
         <div class="branch-pill">
-
           <span>🏪</span>
-
           <select id="branchSelect" aria-label="Branch"></select>
-
           <button type="button" class="branch-manage-btn" id="manageBranchesBtn">+ Branch</button>
-
         </div>
 
-
-
-        <div class="branch-pill" style="border-color:rgba(96,165,250,.4);background:rgba(96,165,250,.1)">
-
+        <div class="ctrl-pill" style="padding-right:6px">
           <span>👤</span>
-
           <select id="globalAssigneeFilter" aria-label="Assigned To Filter"></select>
-
-          <button type="button" class="branch-manage-btn" id="topManageStaffBtn" style="background:#3b82f6">+ Staff</button>
-
+          <button type="button" class="branch-manage-btn" id="headerManageStaffBtn">+ Staff</button>
         </div>
-
-
 
         <button type="button" class="icon-toggle" id="globalCalToggleBtn">📅 <span id="globalCalLabel">All Dates</span></button>
 
-
-
         <label class="ctrl-pill">
-
           <select id="langSelect" aria-label="Language">
-
             <option value="en">EN</option>
-
             <option value="my">မြန်မာ</option>
-
           </select>
-
         </label>
 
-
-
-        <button type="button" class="icon-toggle" id="themeBtn" aria-label="Theme">☼</button>
-
+        <label class="ctrl-pill" title="Theme Mode (Auto / Dark / Light)">
+          <span id="themeIcon">☾</span>
+          <select id="themeSelect" aria-label="Theme Mode">
+            <option value="auto">Auto</option>
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </label>
         <span class="pill">LIVE DEMO</span>
-
       </div>
-
     </header>
 
-
-
     <!-- Global 2-Click Calendar Panel -->
-
     <div id="globalCalPanel" class="cal-box hidden" style="margin-bottom:16px"></div>
 
-
-
     <!-- 1. Active 4-Stage Pipeline Page -->
-
     <section id="page-pipeline">
-
       <div class="panel">
-
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px">
-
           <h2 id="pipeHeading" style="margin:0">Active Sales Pipeline</h2>
-
           <div class="actions">
-
             <button type="button" class="btn primary" id="openNewLeadBtn">＋ New Lead</button>
-
             <button type="button" class="btn" id="openImportCsvBtn">⬆ Import CSV</button>
-
           </div>
-
         </div>
-
         <div class="toolbar">
-
           <input id="pipeSearch" class="input search" type="search" placeholder="Search name, phone, course, batch, intake...">
-
           <select id="pipePriorityFilter" aria-label="Priority">
-
             <option value="All">All Priorities</option>
-
             <option value="Hot">Hot</option>
-
             <option value="Warm">Warm</option>
-
             <option value="Cold">Cold</option>
-
           </select>
-
           <label class="ctrl-pill" style="cursor:pointer">
-
             <input type="checkbox" id="showClosedOnBoard"> <span id="lblShowClosed">Show Won / Lost</span>
-
           </label>
-
         </div>
-
         <div class="kanban-board" id="kanbanBoard"></div>
-
       </div>
-
     </section>
-
-
 
     <!-- 2. Leads & Customers Directory Page -->
-
     <section id="page-leads" class="hidden">
-
       <div class="panel">
-
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px">
-
           <h2 id="leadsHeading" style="margin:0">Leads &amp; Customers</h2>
-
           <div class="actions">
-
             <button type="button" class="btn primary" id="openNewLeadBtn2">＋ New Lead</button>
-
             <button type="button" class="btn" id="openImportCsvBtn2">⬆ Import CSV</button>
-
             <button type="button" class="btn" id="exportLeadsCsvBtn">⬇ Export CSV</button>
-
             <button type="button" class="btn danger" id="resetDemoBtn">Reset Demo</button>
-
           </div>
-
         </div>
-
-        <div class="toolbar">
-
-          <input id="leadSearch" class="input search" type="search" placeholder="Search name, phone, program, batch, intake, assigned person...">
-
-          <select id="leadStageFilter" aria-label="Stage">
-
-            <option value="All">All Stages</option>
-
-            <option value="New Lead">New Lead</option>
-
-            <option value="Contacted">Contacted</option>
-
-            <option value="Proposal Sent">Proposal Sent</option>
-
-            <option value="Negotiation">Negotiation</option>
-
-            <option value="Closed Won">Closed Won</option>
-
-            <option value="Lost">Lost</option>
-
-          </select>
-
-          <select id="leadPayFilter" aria-label="Payment Status">
-
-            <option value="All">All Payments</option>
-
-            <option value="Unpaid">Unpaid</option>
-
-            <option value="Deposit Paid">Deposit Paid</option>
-
-            <option value="Full Paid">Full Paid</option>
-
-          </select>
-
-        </div>
-
-
 
         <!-- Bulk Action Bar -->
-
         <div id="bulkActionBar" class="bulk-bar hidden">
-
-          <div><b id="bulkSelectedCount">0 selected</b></div>
-
-          <div class="actions">
-
-            <select id="bulkAssigneeSelect" class="input" style="padding:5px 10px;font-size:12px" aria-label="Bulk Assign To"></select>
-
-            <button type="button" class="btn primary small" id="applyBulkAssignBtn">Assign Selected</button>
-
-            <select id="bulkStageSelect" class="input" style="padding:5px 10px;font-size:12px" aria-label="Bulk Stage">
-
-              <option value="">Move Stage...</option>
-
-              <option value="New Lead">New Lead</option>
-
-              <option value="Contacted">Contacted</option>
-
-              <option value="Proposal Sent">Proposal Sent</option>
-
-              <option value="Negotiation">Negotiation</option>
-
-              <option value="Closed Won">Closed Won</option>
-
-            </select>
-
-            <button type="button" class="btn small" id="applyBulkStageBtn">Move</button>
-
-            <button type="button" class="btn small" id="clearBulkSelectBtn">✕</button>
-
-          </div>
-
-        </div>
-
-
-
-        <div class="table-wrap">
-
-          <table class="table">
-
-            <thead>
-
-              <tr>
-
-                <th style="width:36px"><input type="checkbox" id="selectAllLeadsChk" aria-label="Select All"></th>
-
-                <th id="thLeadName">Name &amp; Contact</th>
-
-                <th id="thProgram">Program / Batch / Intake</th>
-
-                <th id="thStage">Stage</th>
-
-                <th id="thAssignee">Assigned To</th>
-
-                <th id="thFeePay">Fee &amp; Payment</th>
-
-                <th id="thAction">Action</th>
-
-              </tr>
-
-            </thead>
-
-            <tbody id="leadsTableBody"></tbody>
-
-          </table>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-
-    <!-- 3. Activities & Follow-ups Page -->
-
-    <section id="page-activities" class="hidden">
-
-      <div class="panel">
-
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px">
-
-          <h2 id="actHeading" style="margin:0">Follow-ups &amp; Activities <span class="badge red hidden" id="overdueActBadge">0 Overdue</span></h2>
-
-          <button type="button" class="btn primary" id="openNewActivityBtn">＋ New Follow-up</button>
-
+          <strong id="bulkSelectedCount" style="font-size:12.5px">0 selected</strong>
+          <select id="bulkAssigneeSelect" class="input" style="padding:6px 10px;font-size:12px"></select>
+          <button type="button" class="btn small primary" id="applyBulkAssignBtn">Assign Selected</button>
+          <select id="bulkStageSelect" class="input" style="padding:6px 10px;font-size:12px">
+            <option value="">— Change Stage —</option>
+            <option value="New Lead">New Lead</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Proposal Sent">Proposal Sent</option>
+            <option value="Negotiation">Negotiation</option>
+            <option value="Closed Won">Closed Won</option>
+          </select>
+          <button type="button" class="btn small" id="applyBulkStageBtn">Update Stage</button>
         </div>
 
         <div class="toolbar">
-
-          <select id="actStatusFilter" aria-label="Task Status">
-
-            <option value="Pending">Pending Only</option>
-
-            <option value="Overdue">Overdue Only</option>
-
-            <option value="All">All Tasks</option>
-
-            <option value="Completed">Completed</option>
-
+          <input id="leadSearch" class="input search" type="search" placeholder="Search name, phone, program, batch, intake, assigned to...">
+          <select id="leadStageFilter" aria-label="Stage">
+            <option value="All">All Stages</option>
+            <option value="New Lead">New Lead</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Proposal Sent">Proposal Sent</option>
+            <option value="Negotiation">Negotiation</option>
+            <option value="Closed Won">Closed Won</option>
+            <option value="Lost">Lost</option>
           </select>
-
-          <input id="actSearch" class="input search" type="search" placeholder="Search lead name or follow-up note...">
-
+          <select id="leadPayFilter" aria-label="Payment Status">
+            <option value="All">All Payments</option>
+            <option value="Unpaid">Unpaid</option>
+            <option value="Deposit Paid">Deposit Paid</option>
+            <option value="Full Paid">Full Paid</option>
+          </select>
         </div>
-
-        <div id="activitiesList" style="display:grid;gap:9px"></div>
-
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th style="width:36px"><input type="checkbox" id="selectAllLeadsChk" aria-label="Select All"></th>
+                <th id="thLeadName">Name &amp; Contact</th>
+                <th id="thProgram">Program / Batch / Intake</th>
+                <th id="thStage">Stage</th>
+                <th id="thAssignee">Assigned To</th>
+                <th id="thFeePay">Fee &amp; Payment</th>
+                <th id="thAction">Action</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody"></tbody>
+          </table>
+        </div>
       </div>
-
     </section>
 
-
+    <!-- 3. Activities & Follow-ups Page -->
+    <section id="page-activities" class="hidden">
+      <div class="panel">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px">
+          <h2 id="actHeading" style="margin:0">Follow-ups &amp; Activities</h2>
+          <button type="button" class="btn primary" id="openNewActivityBtn">＋ New Follow-up</button>
+        </div>
+        <div class="toolbar">
+          <select id="actStatusFilter" aria-label="Task Status">
+            <option value="Pending">Pending Only</option>
+            <option value="Overdue">Overdue Only</option>
+            <option value="All">All Tasks</option>
+            <option value="Completed">Completed</option>
+          </select>
+          <input id="actSearch" class="input search" type="search" placeholder="Search lead name or follow-up note...">
+        </div>
+        <div id="activitiesList" style="display:grid;gap:9px"></div>
+      </div>
+    </section>
 
     <!-- 4. Quotations / Proposals Page -->
-
     <section id="page-quotations" class="hidden">
-
       <div class="panel">
-
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px">
-
           <h2 id="quoteHeading" style="margin:0">Quotations / Fee Proposals</h2>
-
           <button type="button" class="btn primary" id="openNewQuoteBtn">＋ New Quotation</button>
-
         </div>
-
         <div class="table-wrap">
-
           <table class="table">
-
             <thead>
-
               <tr>
-
                 <th>Quote #</th>
-
                 <th>Date</th>
-
                 <th>Lead / Client</th>
-
                 <th>Program / Item</th>
-
                 <th>Amount</th>
-
                 <th>Status</th>
-
                 <th>Action</th>
-
               </tr>
-
             </thead>
-
             <tbody id="quotesTableBody"></tbody>
-
           </table>
-
         </div>
-
       </div>
-
     </section>
-
-
 
     <!-- 5. Analytics Dashboard Page -->
-
     <section id="page-dashboard" class="hidden">
-
       <div class="grid">
-
         <div class="metric">
-
           <small id="mActiveLabel">Active Pipeline Leads</small>
-
           <strong id="mActiveCount">0</strong>
-
           <span class="sub-hint" id="mActiveValue">0 MMK</span>
-
         </div>
-
         <div class="metric">
-
           <small id="mWonLabel">Closed Won Revenue</small>
-
           <strong id="mWonRevenue">0 MMK</strong>
-
           <span class="sub-hint" id="mWonCount">0 deals</span>
-
         </div>
-
         <div class="metric">
-
           <small id="mCollectedLabel">Collected / Balance</small>
-
           <strong id="mPaidTotal">0 MMK</strong>
-
           <span class="sub-hint" id="mBalanceTotal">Bal: 0 MMK</span>
-
         </div>
-
         <div class="metric">
-
           <small id="mConvLabel">Win Rate &amp; Overdue</small>
-
           <strong id="mWinRate">0%</strong>
-
           <span class="sub-hint" id="mLostCount">Lost: 0 · Overdue: 0</span>
-
         </div>
-
       </div>
-
-
 
       <div class="overview-split section">
-
         <div class="panel">
-
           <h3 id="assigneeStatHeading">Leads by Assigned To</h3>
-
           <div id="assigneeStats"></div>
-
           <h3 id="lostReasonHeading" style="margin-top:20px">Lost Reasons Breakdown</h3>
-
           <div id="lostReasonStats"></div>
-
         </div>
-
         <div class="panel">
-
           <h3 id="payStatHeading">Payment Status Summary</h3>
-
           <div id="paymentStats"></div>
-
           <h3 id="programStatHeading" style="margin-top:20px">Top Programs / Courses / Services</h3>
-
           <div id="programStats"></div>
-
         </div>
-
       </div>
-
     </section>
-
   </main>
-
 </div>
 
-
-
 <!-- Slide-Over Lead Detail & Full Edit Drawer -->
-
 <div id="leadDrawerOverlay" class="drawer-overlay hidden" role="dialog" aria-modal="true" aria-label="Lead Detail and Edit">
-
   <aside class="drawer" id="leadDrawer">
-
     <div class="dialog-header">
-
       <div>
-
         <h2 id="drawerTitle">Lead Detail</h2>
-
         <div class="muted" id="drawerSubtitle" style="font-size:11.5px"></div>
-
       </div>
-
       <button type="button" class="btn small" id="closeDrawerBtn">✕</button>
-
     </div>
-
-
 
     <div class="actions" id="drawerQuickCommBar"></div>
 
-
-
     <form id="drawerEditForm" style="display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px">
-
       <input type="hidden" id="editLeadId">
-
       <div class="fieldrow">
-
         <div class="field"><label for="editLeadName">Name *</label><input id="editLeadName" class="input" required></div>
-
         <div class="field"><label for="editLeadPhone">Phone / Contact *</label><input id="editLeadPhone" class="input" required></div>
-
       </div>
-
       <div class="fieldrow">
-
         <div class="field"><label for="editLeadProgram" id="lblEditProgram">Program / Course / Service</label><input id="editLeadProgram" class="input" placeholder="e.g. Pre-IGCSE, B.Sc, Web Dev"></div>
-
         <div class="field"><label for="editLeadBatch" id="lblEditBatch">Class / Batch / Grade / Package</label><input id="editLeadBatch" class="input" placeholder="e.g. Batch-4, Grade 9"></div>
-
       </div>
-
       <div class="field" id="editAcademicWrap">
-
         <label for="editLeadAcademic">Academic Year / Intake</label>
-
         <input id="editLeadAcademic" class="input" placeholder="e.g. 2026-2027 · Jan Intake">
-
       </div>
-
       <div class="fieldrow">
-
         <div class="field">
-
           <label for="editLeadStage">Pipeline Stage</label>
-
           <select id="editLeadStage">
-
             <option value="New Lead">New Lead</option>
-
             <option value="Contacted">Contacted</option>
-
             <option value="Proposal Sent">Proposal Sent</option>
-
             <option value="Negotiation">Negotiation</option>
-
             <option value="Closed Won">Closed Won</option>
-
             <option value="Lost">Lost</option>
-
           </select>
-
         </div>
-
         <div class="field">
-
           <label for="editLeadAssignee">Assigned To</label>
-
-          <div class="inline-add-row">
-
+          <div class="inline-select-add">
             <select id="editLeadAssignee"></select>
-
-            <button type="button" class="btn small" id="drawerQuickAddStaffBtn" title="Add / Manage Staff">+</button>
-
+            <button type="button" class="btn small" id="drawerQuickAddStaffBtn" title="Add / Manage Staff">＋</button>
           </div>
-
         </div>
-
       </div>
-
       <div class="fieldrow">
-
         <div class="field">
-
           <label for="editLeadPriority">Priority</label>
-
           <select id="editLeadPriority"><option>Hot</option><option>Warm</option><option>Cold</option></select>
-
         </div>
-
         <div class="field">
-
           <label for="editLeadFee">Estimated Fee / Deal (Optional MMK)</label>
-
           <input id="editLeadFee" class="input" type="number" min="0" step="1000" placeholder="Leave blank for TBD">
-
         </div>
-
       </div>
-
       <div class="fieldrow">
-
         <div class="field">
-
           <label for="editLeadPayStatus">Payment Status</label>
-
           <select id="editLeadPayStatus">
-
             <option value="Unpaid">Unpaid</option>
-
             <option value="Deposit Paid">Deposit Paid</option>
-
             <option value="Full Paid">Full Paid</option>
-
           </select>
-
         </div>
-
         <div class="field">
-
           <label for="editLeadPaidAmt">Total Paid (MMK)</label>
-
           <input id="editLeadPaidAmt" class="input" type="number" min="0" step="1000" value="0">
-
         </div>
-
       </div>
-
       <div class="field" id="editLostReasonWrap">
-
         <label for="editLeadLostReason">Lost Reason (If Lost)</label>
-
         <select id="editLeadLostReason">
-
           <option value="">— Select Reason —</option>
-
           <option value="High Fee / Price">High Fee / Price</option>
-
           <option value="Schedule Mismatch">Schedule Mismatch</option>
-
           <option value="Chose Another School / Vendor">Chose Another School / Vendor</option>
-
           <option value="No Response / Unreachable">No Response / Unreachable</option>
-
           <option value="Postponed to Next Intake">Postponed to Next Intake</option>
-
         </select>
-
       </div>
-
       <div class="field">
-
         <label for="editLeadNotes">Notes</label>
-
         <textarea id="editLeadNotes" class="input" rows="2"></textarea>
-
       </div>
-
       <div class="actions">
-
         <button type="button" class="btn danger small" id="deleteLeadBtn">Delete</button>
-
         <button type="submit" class="btn primary" style="flex:1">Save Changes</button>
-
       </div>
-
     </form>
 
-
-
-    <!-- Installment / Payment History Log -->
-
+    <!-- Installment / Payment Log -->
     <div style="border-top:1px solid var(--line);padding-top:12px">
-
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-
         <h3 style="margin:0">Installment / Payment History</h3>
-
-        <span class="badge amber" id="drawerBalanceBadge">Balance: 0 MMK</span>
-
+        <span class="badge blue" id="drawerBalanceBadge">Balance: 0 MMK</span>
       </div>
-
       <div style="display:flex;gap:6px;margin-bottom:8px">
-
-        <input id="newPayAmountInput" class="input" type="number" min="1000" step="1000" style="width:140px" placeholder="Amount MMK">
-
-        <input id="newPayNoteInput" class="input" style="flex:1" placeholder="e.g. 2nd Installment / KPay">
-
+        <input id="newInstallmentAmt" class="input" type="number" min="1000" step="1000" style="flex:1" placeholder="Amount (MMK)">
+        <input id="newInstallmentNote" class="input" style="flex:1" placeholder="e.g. 2nd Installment / KBZPay">
         <button type="button" class="btn success small" id="addInstallmentBtn">+ Pay</button>
-
       </div>
-
       <div id="drawerPaymentsList" style="display:grid;gap:6px"></div>
-
     </div>
-
-
 
     <div style="border-top:1px solid var(--line);padding-top:12px">
-
       <h3>Activity Timeline &amp; Quick Log</h3>
-
       <div style="display:flex;gap:8px;margin-bottom:10px">
-
         <input id="newActivityNoteInput" class="input" style="flex:1" placeholder="Add call, Viber, or meeting note...">
-
         <button type="button" class="btn primary small" id="addDrawerActivityBtn">+ Log</button>
-
       </div>
-
       <div id="drawerActivitiesList" style="display:grid;gap:7px"></div>
-
     </div>
-
   </aside>
-
 </div>
-
-
 
 <!-- New Lead Modal -->
-
 <div id="newLeadModal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="New Lead">
-
   <div class="dialog">
-
     <div class="dialog-header"><h2>New Lead</h2><button type="button" class="btn small" id="closeNewLeadBtn">✕</button></div>
-
     <form id="newLeadForm" style="display:grid;gap:10px">
-
       <div class="fieldrow">
-
         <div class="field"><label for="nlName">Name *</label><input id="nlName" class="input" required placeholder="Required"></div>
-
         <div class="field"><label for="nlPhone">Phone / Contact *</label><input id="nlPhone" class="input" required placeholder="e.g. 09-791234567"></div>
-
       </div>
-
       <div id="nlDuplicateAlert" class="dup-warn hidden"></div>
-
       <div class="fieldrow">
-
         <div class="field"><label for="nlProgram" id="lblNlProgram">Program / Course / Service (Optional)</label><input id="nlProgram" class="input" placeholder="e.g. B.Sc Computing, IELTS, Web Dev"></div>
-
         <div class="field"><label for="nlBatch" id="lblNlBatch">Class / Batch / Grade / Package (Optional)</label><input id="nlBatch" class="input" placeholder="e.g. Batch-10, Grade 8, Starter"></div>
-
       </div>
-
       <div class="field" id="nlAcademicWrap">
-
         <label for="nlAcademic">Academic Year / Intake (Optional)</label>
-
         <input id="nlAcademic" class="input" placeholder="e.g. 2026-2027 · Jan Intake">
-
       </div>
-
       <div class="fieldrow">
-
         <div class="field">
-
           <label for="nlAssignee">Assigned To</label>
-
-          <div class="inline-add-row">
-
+          <div class="inline-select-add">
             <select id="nlAssignee"></select>
-
-            <button type="button" class="btn small" id="nlQuickAddStaffBtn" title="Add / Manage Staff">+</button>
-
+            <button type="button" class="btn small" id="nlQuickAddStaffBtn" title="Add / Manage Staff">＋</button>
           </div>
-
         </div>
-
         <div class="field"><label for="nlPriority">Priority</label><select id="nlPriority"><option>Hot</option><option selected>Warm</option><option>Cold</option></select></div>
-
       </div>
-
       <div class="fieldrow">
-
         <div class="field"><label for="nlFee">Estimated Fee / Deal (Optional MMK)</label><input id="nlFee" class="input" type="number" min="0" step="1000" placeholder="Optional (blank = TBD)"></div>
-
         <div class="field"><label for="nlSource">Source</label><select id="nlSource"><option>Facebook</option><option>TikTok</option><option>Viber</option><option>Walk-in</option><option>Referral</option></select></div>
-
       </div>
-
       <div class="field"><label for="nlNote">Initial Note (Optional)</label><input id="nlNote" class="input" placeholder="Inquiry summary or follow-up reminder"></div>
-
       <div class="actions" style="margin-top:4px">
-
         <button type="button" class="btn" id="cancelNewLeadBtn">Cancel</button>
-
         <button type="submit" class="btn primary">Create Lead</button>
-
       </div>
-
     </form>
-
   </div>
-
 </div>
-
-
 
 <!-- Lost Reason Modal -->
-
 <div id="lostModal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Mark Lost">
-
   <div class="dialog" style="max-width:420px">
-
     <div class="dialog-header"><h2>Mark Lead as Lost</h2><button type="button" class="btn small" id="closeLostModal">✕</button></div>
-
     <input type="hidden" id="lostTargetId">
-
     <div class="field" style="margin-bottom:14px">
-
       <label for="lostReasonSelect">Select Lost Reason *</label>
-
       <select id="lostReasonSelect" class="input">
-
         <option value="High Fee / Price">High Fee / Price</option>
-
         <option value="Schedule Mismatch">Schedule Mismatch</option>
-
         <option value="Chose Another School / Vendor">Chose Another School / Vendor</option>
-
         <option value="No Response / Unreachable">No Response / Unreachable</option>
-
         <option value="Postponed to Next Intake">Postponed to Next Intake</option>
-
       </select>
-
     </div>
-
     <div class="actions">
-
       <button type="button" class="btn" id="cancelLostModal">Cancel</button>
-
       <button type="button" class="btn danger" id="confirmLostBtn">Confirm Lost</button>
-
     </div>
-
   </div>
-
 </div>
-
-
 
 <!-- New Activity Modal -->
-
 <div id="newActModal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="New Follow-up">
-
   <div class="dialog" style="max-width:440px">
-
     <div class="dialog-header"><h2>New Follow-up</h2><button type="button" class="btn small" id="closeNewActModal">✕</button></div>
-
     <form id="newActForm" style="display:grid;gap:10px">
-
       <div class="field"><label for="actLeadSelect">Lead / Client *</label><select id="actLeadSelect" required></select></div>
-
       <div class="fieldrow">
-
         <div class="field"><label for="actType">Type</label><select id="actType"><option>Call</option><option>Viber</option><option>Meeting</option><option>Demo / Tour</option></select></div>
-
         <div class="field"><label for="actDueDate">Due Date</label><input id="actDueDate" class="input" type="date" required></div>
-
       </div>
-
       <div class="field"><label for="actNote">Note *</label><input id="actNote" class="input" required placeholder="e.g. Confirm batch seat or send brochure"></div>
-
       <div class="actions">
-
         <button type="button" class="btn" id="cancelNewActModal">Cancel</button>
-
         <button type="submit" class="btn primary">Save Task</button>
-
       </div>
-
     </form>
-
   </div>
-
 </div>
-
-
 
 <!-- New Quotation Modal -->
-
 <div id="newQuoteModal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="New Quotation">
-
   <div class="dialog" style="max-width:460px">
-
     <div class="dialog-header"><h2>New Quotation</h2><button type="button" class="btn small" id="closeNewQuoteModal">✕</button></div>
-
     <form id="newQuoteForm" style="display:grid;gap:10px">
-
       <div class="field"><label for="quoteLeadSelect">Lead / Client *</label><select id="quoteLeadSelect" required></select></div>
-
       <div class="field"><label for="quoteTitle">Program / Package Title *</label><input id="quoteTitle" class="input" required placeholder="e.g. B.Sc Computing Term 1 Fee"></div>
-
       <div class="fieldrow">
-
         <div class="field"><label for="quoteAmount">Amount (MMK) *</label><input id="quoteAmount" class="input" type="number" min="0" step="1000" required></div>
-
         <div class="field"><label for="quoteStatus">Status</label><select id="quoteStatus"><option value="Sent">Sent</option><option value="Accepted">Accepted</option><option value="Rejected">Rejected</option></select></div>
-
       </div>
-
       <div class="actions">
-
         <button type="button" class="btn" id="cancelNewQuoteModal">Cancel</button>
-
         <button type="submit" class="btn primary">Create Quote</button>
-
       </div>
-
     </form>
-
   </div>
-
 </div>
-
-
 
 <!-- Printable Quotation Preview Modal -->
-
-<div id="printQuoteModal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Print Quotation">
-
-  <div class="dialog" style="max-width:600px">
-
-    <div class="dialog-header">
-
-      <h2>Quotation Preview</h2>
-
-      <div class="actions">
-
-        <button type="button" class="btn primary small" id="triggerPrintQuoteBtn">🖨 Print / PDF</button>
-
-        <button type="button" class="btn small" id="closePrintQuoteModal">✕</button>
-
-      </div>
-
+<div id="quotePreviewModal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Quotation Preview">
+  <div class="dialog" style="max-width:560px">
+    <div class="dialog-header"><h2>Quotation / Fee Proposal</h2><button type="button" class="btn small" id="closeQuotePreviewModal">✕</button></div>
+    <div id="quotePrintSheet" class="quote-sheet"></div>
+    <div class="actions" style="margin-top:12px">
+      <button type="button" class="btn primary" id="printQuoteBtn">🖨 Print / Save PDF</button>
     </div>
-
-    <div id="quotePrintSheet" class="print-sheet"></div>
-
   </div>
-
 </div>
-
-
 
 <!-- CSV Import Modal -->
-
 <div id="importCsvModal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Import Leads CSV">
-
   <div class="dialog" style="max-width:520px">
-
     <div class="dialog-header"><h2>Import Leads (CSV)</h2><button type="button" class="btn small" id="closeImportCsvModal">✕</button></div>
-
     <p class="muted" style="font-size:12px;line-height:1.55;margin-bottom:10px">
-
       Upload a <code>.csv</code> file or paste rows: <code>Name, Phone, Program, Batch, Intake, Fee</code>. Duplicate phones are skipped automatically.
-
     </p>
-
     <input type="file" id="csvFileInput" accept=".csv,text/csv" class="input" style="margin-bottom:10px">
-
     <textarea id="csvPasteArea" class="input" rows="4" placeholder="Mg Kyaw, 09-781122334, IELTS Prep, Batch-8, , 350000"></textarea>
-
     <div class="actions" style="margin-top:12px">
-
       <button type="button" class="btn" id="cancelImportCsvModal">Cancel</button>
-
       <button type="button" class="btn primary" id="runImportCsvBtn">Import Leads</button>
-
     </div>
-
   </div>
-
 </div>
 
-
-
-<!-- Team (Assigned To — Add / Edit / Remove) Modal -->
-
+<!-- Staff (Assigned To) Add / Rename / Remove Modal -->
 <div id="teamModal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Manage Assigned To Staff">
-
-  <div class="dialog" style="max-width:500px">
-
-    <div class="dialog-header"><h2>👤 Assigned To — Staff &amp; Counselors</h2><button type="button" class="btn small" id="closeTeamModal">✕</button></div>
-
-    <p class="muted" style="font-size:12px;margin-bottom:10px">Add, rename, or remove staff. Removing a person safely moves their leads to <b>Unassigned</b>.</p>
-
-    <div id="teamListBox" style="display:grid;gap:7px;margin-bottom:14px"></div>
-
-    <form id="addTeamMemberForm" style="display:flex;gap:8px">
-
-      <input id="newTeamMemberName" class="input" style="flex:1" required placeholder="Enter new staff / counselor name...">
-
+  <div class="dialog" style="max-width:480px">
+    <div class="dialog-header"><h2>Manage Assigned To (Staff / Counselors)</h2><button type="button" class="btn small" id="closeTeamModal">✕</button></div>
+    <p class="muted" style="font-size:12px;margin-bottom:10px">Add new staff, rename existing staff (auto-updates their leads), or remove staff (moves their leads to Unassigned).</p>
+    <form id="addTeamMemberForm" style="display:flex;gap:8px;margin-bottom:12px">
+      <input id="newTeamMemberName" class="input" style="flex:1" required placeholder="New staff / counselor name...">
       <button type="submit" class="btn primary small">+ Add Staff</button>
-
     </form>
-
+    <div id="teamListBox" style="display:grid;gap:7px"></div>
   </div>
-
 </div>
-
-
 
 <!-- Branch Modal -->
-
 <div id="branchModal" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Branches">
-
   <div class="dialog" style="max-width:460px">
-
     <div class="dialog-header"><h2>Branches / Campuses</h2><button type="button" class="btn small" id="closeBranchModal">✕</button></div>
-
     <div id="branchListBox" style="display:grid;gap:8px;margin-bottom:12px"></div>
-
     <form id="addBranchForm" style="display:flex;gap:8px">
-
       <input id="newBranchInput" class="input" style="flex:1" required placeholder="e.g. Branch 2 - Mandalay">
-
       <button type="submit" class="btn primary small">+ Add</button>
-
     </form>
-
   </div>
-
 </div>
-
-
 
 <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-
-
 <script>
-
 'use strict';
-
 (function(){
-
   const ACTIVE_STAGES = ['New Lead', 'Contacted', 'Proposal Sent', 'Negotiation'];
-
   const STAGE_META = {
-
     'New Lead': { color: '#60a5fa', badge: 'blue' },
-
     'Contacted': { color: '#a78bfa', badge: 'purple' },
-
     'Proposal Sent': { color: '#fbbf24', badge: 'amber' },
-
     'Negotiation': { color: '#ff5a1f', badge: 'orange' },
-
     'Closed Won': { color: '#34d399', badge: 'green' },
-
     'Lost': { color: '#fb7185', badge: 'red' }
-
   };
-
-
 
   const BIZ_CONFIG = {
-
     college: {
-
       nameEn: 'College', nameMy: 'ကောလိပ် (College)', hasAcademic: true,
-
       progLbl: 'Program / Course', batchLbl: 'Batch / Cohort', feeLbl: 'Estimated Tuition (Optional MMK)',
-
       team: ['Ma Su Myat', 'Ko Min Khant', 'Tr. Thinzar'],
-
       leads: [
-
-        { name: 'Mg Kaung Myat Thu', phone: '09-791122340', program: 'BTEC HND in Computing', batch: 'Batch-14 (Weekday)', academic: '2026-2027 · Jan Intake', stage: 'Negotiation', assignee: 'Ma Su Myat', priority: 'Hot', fee: 3800000, payStatus: 'Deposit Paid', paidAmount: 1000000, payments: [{ date: '2026-11-24', amount: 1000000, note: '1st Deposit (KPay)' }], source: 'Facebook', createdAt: '2026-11-24', notes: 'Requested installment schedule' },
-
+        { name: 'Mg Kaung Myat Thu', phone: '09-791122340', program: 'BTEC HND in Computing', batch: 'Batch-14 (Weekday)', academic: '2026-2027 · Jan Intake', stage: 'Negotiation', assignee: 'Ma Su Myat', priority: 'Hot', fee: 3800000, payStatus: 'Deposit Paid', paidAmount: 1000000, payments: [{ date: '2026-11-25', amount: 1000000, note: 'Initial Seat Deposit' }], source: 'Facebook', createdAt: '2026-11-24', notes: 'Requested installment schedule' },
         { name: 'Ma Thiri Aung', phone: '09-420099112', program: 'Diploma in Business Admin', batch: 'Batch-9', academic: '2026-2027 · Jan Intake', stage: 'Proposal Sent', assignee: 'Ko Min Khant', priority: 'Warm', fee: 2400000, payStatus: 'Unpaid', paidAmount: 0, payments: [], source: 'Walk-in', createdAt: '2026-11-26', notes: 'Brochure sent via Viber' },
-
         { name: 'Ko Kyaw Zin Htet', phone: '09-978811220', program: 'Foundation in Engineering', batch: 'Batch-6', academic: '2027-2028 · May Intake', stage: 'Contacted', assignee: 'Tr. Thinzar', priority: 'Warm', fee: null, payStatus: 'Unpaid', paidAmount: 0, payments: [], source: 'Referral', createdAt: '2026-11-28', notes: 'Checking timetable' },
-
         { name: 'Ma Hnin Wai Lwin', phone: '09-773344556', program: 'Diploma in Accounting', batch: 'Batch-8', academic: '2026-2027 · Jan Intake', stage: 'Closed Won', assignee: 'Ma Su Myat', priority: 'Hot', fee: 2100000, payStatus: 'Full Paid', paidAmount: 2100000, payments: [{ date: '2026-11-20', amount: 2100000, note: 'Full Tuition Paid' }], source: 'Facebook', createdAt: '2026-11-20', notes: 'Enrolled and paid full tuition' }
-
       ]
-
     },
-
     training: {
-
       nameEn: 'Training Centre', nameMy: 'သင်တန်းကျောင်း (Training Centre)', hasAcademic: false,
-
       progLbl: 'Course Type', batchLbl: 'Class / Batch Name', feeLbl: 'Course Fee (Optional MMK)',
-
       team: ['Ko Hein Htet', 'Ma Aye Chan'],
-
       leads: [
-
         { name: 'Ma Nandar Phyo', phone: '09-795511223', program: 'IELTS Preparation', batch: 'Weekend Batch-12', academic: '', stage: 'New Lead', assignee: 'Ko Hein Htet', priority: 'Hot', fee: 450000, payStatus: 'Unpaid', paidAmount: 0, payments: [], source: 'TikTok', createdAt: '2026-11-29', notes: 'Asked for speaking mock test' },
-
         { name: 'Mg Zayar Lin', phone: '09-451122334', program: 'Full-Stack Web Bootcamp', batch: 'Evening Batch-5', academic: '', stage: 'Contacted', assignee: 'Ma Aye Chan', priority: 'Warm', fee: 850000, payStatus: 'Unpaid', paidAmount: 0, payments: [], source: 'Facebook', createdAt: '2026-11-27', notes: 'Laptop requirement explained' },
-
-        { name: 'Ma Sandar Win', phone: '09-681122335', program: 'Digital Marketing Pro', batch: 'Weekend Batch-12', academic: '', stage: 'Closed Won', assignee: 'Ko Hein Htet', priority: 'Hot', fee: 520000, payStatus: 'Deposit Paid', paidAmount: 250000, payments: [{ date: '2026-11-22', amount: 250000, note: 'Seat Booking Deposit' }], source: 'Viber', createdAt: '2026-11-22', notes: 'Deposit paid, balance before class 1' }
-
+        { name: 'Ma Sandar Win', phone: '09-681122335', program: 'Digital Marketing Pro', batch: 'Weekend Batch-12', academic: '', stage: 'Closed Won', assignee: 'Ko Hein Htet', priority: 'Hot', fee: 520000, payStatus: 'Deposit Paid', paidAmount: 250000, payments: [{ date: '2026-11-22', amount: 250000, note: 'Booking Deposit' }], source: 'Viber', createdAt: '2026-11-22', notes: 'Deposit paid, balance before class 1' }
       ]
-
     },
-
     b2b: {
-
       nameEn: 'B2B Business', nameMy: 'B2B လုပ်ငန်း (B2B Business)', hasAcademic: false,
-
       progLbl: 'Solution / Product', batchLbl: 'Account / Package Tier', feeLbl: 'Estimated Deal (Optional MMK)',
-
       team: ['U Kyaw Swar', 'Ma Khin Myat'],
-
       leads: [
-
         { name: 'Shwe Pyi Thar Mart Co.', phone: '09-250011229', program: 'Multi-Branch POS System', batch: '3-Branch Enterprise', academic: '', stage: 'Proposal Sent', assignee: 'U Kyaw Swar', priority: 'Hot', fee: 6500000, payStatus: 'Unpaid', paidAmount: 0, payments: [], source: 'Referral', createdAt: '2026-11-25', notes: 'Demo completed for Yangon & Mandalay' },
-
-        { name: 'Golden Star Wholesale', phone: '09-790088771', program: 'Bulk FMCG Supply', batch: 'Monthly Credit Account', academic: '', stage: 'Negotiation', assignee: 'Ma Khin Myat', priority: 'Warm', fee: 4200000, payStatus: 'Deposit Paid', paidAmount: 1500000, payments: [{ date: '2026-11-28', amount: 1500000, note: 'Advance 35%' }], source: 'Walk-in', createdAt: '2026-11-28', notes: 'Reviewing delivery terms' }
-
+        { name: 'Golden Star Wholesale', phone: '09-790088771', program: 'Bulk FMCG Supply', batch: 'Monthly Credit Account', academic: '', stage: 'Negotiation', assignee: 'Ma Khin Myat', priority: 'Warm', fee: 4200000, payStatus: 'Deposit Paid', paidAmount: 1500000, payments: [{ date: '2026-11-28', amount: 1500000, note: 'Advance Payment' }], source: 'Walk-in', createdAt: '2026-11-28', notes: 'Reviewing delivery terms' }
       ]
-
     },
-
     agency: {
-
       nameEn: 'Agency', nameMy: 'အေဂျင်စီ (Agency)', hasAcademic: false,
-
       progLbl: 'Service / Campaign', batchLbl: 'Package / Retainer', feeLbl: 'Project / Retainer (Optional MMK)',
-
       team: ['Khant Nyi Thit', 'Ma Hsu'],
-
       leads: [
-
-        { name: 'Lumina Skincare Brand', phone: '09-778899001', program: 'Social Ads & Brand Kit', batch: '3-Month Growth Retainer', academic: '', stage: 'Negotiation', assignee: 'Khant Nyi Thit', priority: 'Hot', fee: 3600000, payStatus: 'Deposit Paid', paidAmount: 1800000, payments: [{ date: '2026-11-27', amount: 1800000, note: '50% Kickoff Retainer' }], source: 'Facebook', createdAt: '2026-11-27', notes: '50% kickoff deposit received' },
-
+        { name: 'Lumina Skincare Brand', phone: '09-778899001', program: 'Social Ads & Brand Kit', batch: '3-Month Growth Retainer', academic: '', stage: 'Negotiation', assignee: 'Khant Nyi Thit', priority: 'Hot', fee: 3600000, payStatus: 'Deposit Paid', paidAmount: 1800000, payments: [{ date: '2026-11-27', amount: 1800000, note: '50% Kickoff Deposit' }], source: 'Facebook', createdAt: '2026-11-27', notes: '50% kickoff deposit received' },
         { name: 'Horizon Homes Myanmar', phone: '09-961122339', program: 'Landing Page + Lead Funnel', batch: 'Launch Package', academic: '', stage: 'New Lead', assignee: 'Ma Hsu', priority: 'Warm', fee: null, payStatus: 'Unpaid', paidAmount: 0, payments: [], source: 'TikTok', createdAt: '2026-11-29', notes: 'Wants campaign timeline' }
-
       ]
-
     },
-
     university: {
-
       nameEn: 'University', nameMy: 'တက္ကသိုလ် (University)', hasAcademic: true,
-
       progLbl: 'Degree / Major', batchLbl: 'Intake Cohort', feeLbl: 'Semester Fee (Optional MMK)',
-
       team: ['Dr. Aye Mya', 'Ko Thura'],
-
       leads: [
-
         { name: 'Mg Phone Myat Kyaw', phone: '09-793322110', program: 'B.Sc (Hons) Computer Science', batch: 'Cohort-7', academic: '2026-2027 · Fall Intake', stage: 'Proposal Sent', assignee: 'Dr. Aye Mya', priority: 'Hot', fee: 4800000, payStatus: 'Unpaid', paidAmount: 0, payments: [], source: 'Walk-in', createdAt: '2026-11-26', notes: 'Transcript verified, fee sheet sent' },
-
         { name: 'Ma Ei Shwe Sin', phone: '09-421199882', program: 'MBA Executive', batch: 'Cohort-4', academic: '2027-2028 · Spring Intake', stage: 'Contacted', assignee: 'Ko Thura', priority: 'Warm', fee: null, payStatus: 'Unpaid', paidAmount: 0, payments: [], source: 'Referral', createdAt: '2026-11-28', notes: 'Asked about weekend schedule' }
-
       ]
-
     },
-
     school: {
-
       nameEn: 'School', nameMy: 'ကျောင်း (School)', hasAcademic: true,
-
       progLbl: 'Grade / Programme', batchLbl: 'Section / Class', feeLbl: 'Term / Annual Fee (Optional MMK)',
-
       team: ['Tr. Me Me', 'Tr. Lwin Lwin'],
-
       leads: [
-
         { name: 'Baby Yun Wadi (Parent: Daw Moe)', phone: '09-796655443', program: 'Pre-IGCSE', batch: 'Section A', academic: '2026-2027 Academic Year', stage: 'Negotiation', assignee: 'Tr. Me Me', priority: 'Hot', fee: 3200000, payStatus: 'Deposit Paid', paidAmount: 1000000, payments: [{ date: '2026-11-25', amount: 1000000, note: 'Registration Deposit' }], source: 'Walk-in', createdAt: '2026-11-25', notes: 'Campus tour done, seat reserved' },
-
         { name: 'Mg Htet Aung (Parent: U Zaw)', phone: '09-784433221', program: 'Year 8 IGCSE', batch: 'Section B', academic: '2026-2027 Academic Year', stage: 'New Lead', assignee: 'Tr. Lwin Lwin', priority: 'Warm', fee: 3900000, payStatus: 'Unpaid', paidAmount: 0, payments: [], source: 'Facebook', createdAt: '2026-11-29', notes: 'Placement test inquiry' }
-
       ]
-
     }
-
   };
-
-
 
   const I18N = {
-
     en: {
-
       navPipeline: 'Pipeline', navLeads: 'Leads & Customers', navAct: 'Follow-ups', navQuote: 'Quotations', navDash: 'Dashboard',
-
       titles: { pipeline: 'Active Sales Pipeline', leads: 'Leads & Customers', activities: 'Follow-ups & Activities', quotations: 'Quotations / Fee Proposals', dashboard: 'CRM Dashboard' },
-
       pipeHeading: 'Active Sales Pipeline', leadsHeading: 'Leads & Customers', actHeading: 'Follow-ups & Activities', quoteHeading: 'Quotations / Fee Proposals',
-
       newLead: '＋ New Lead', showClosed: 'Show Won / Lost', allDates: 'All Dates', allAssignees: 'All Assigned To', unassigned: 'Unassigned',
-
       introH: 'CRM Pipeline, Admissions, Follow-ups & Multi-Branch',
-
-      introD: 'Built for Colleges, Training Centres, B2B Businesses, Agencies, Universities, and Schools with active 4-stage pipeline, staff assignment management, installment logs, and range calendar filtering.',
-
+      introD: 'Built for Colleges, Training Centres, B2B Businesses, Agencies, Universities, and Schools with active 4-stage pipeline, staff management, installment tracking, and range calendar filtering.',
       introStart: 'Start CRM Demo',
-
-      introF1T: 'Active 4-Stage Pipeline', introF1D: 'Focus on active leads; close Won/Lost cleanly with payment installments & lost reason',
-
-      introF2T: 'Course, Batch & Academic Intake', introF2D: 'Text boxes for program/course, batch/class, and academic year/intake on schools & colleges',
-
-      introF3T: 'Assigned To (+ Staff Add/Edit/Remove) & Bulk Assign', introF3D: 'Manage staff from top bar, assign leads individually or in bulk, and filter via 2-click calendar'
-
+      introF1T: 'Active 4-Stage Pipeline', introF1D: 'Focus on active leads; close Won/Lost cleanly with payment history & lost reason',
+      introF2T: 'Assigned To (Add / Edit / Remove Staff)', introF2D: 'Manage counselors & sales reps directly from header or forms with bulk assignment',
+      introF3T: '2-Click Range Calendar & Overdue Alerts', introF3D: 'Filter across all views by date range, overdue follow-ups, and duplicate phone check'
     },
-
     my: {
-
       navPipeline: 'အရောင်းအဆင့် (Pipeline)', navLeads: 'ကျောင်းသား / Customer စာရင်း', navAct: 'ဖုန်းဆက်ရန် & Follow-up', navQuote: 'Quotation / ဈေးနှုန်းလွှာ', navDash: 'ဒက်ရှ်ဘုတ်',
-
       titles: { pipeline: 'လက်ရှိအရောင်းအဆင့် (Active Pipeline)', leads: 'ကျောင်းသား / Customer စာရင်း', activities: 'ဖုန်းဆက်ရန် & Follow-up', quotations: 'Quotation / ဈေးနှုန်းလွှာ', dashboard: 'ဒက်ရှ်ဘုတ်' },
-
       pipeHeading: 'လက်ရှိအရောင်းအဆင့် (Active 4 Stages)', leadsHeading: 'ကျောင်းသား / Customer စာရင်း', actHeading: 'ဖုန်းဆက်ရန် & Follow-up စာရင်း', quoteHeading: 'Quotation / ဈေးနှုန်းလွှာများ',
-
       newLead: '＋ Lead အသစ်ထည့်မည်', showClosed: 'Won / Lost ပါပြမည်', allDates: 'ရက်စွဲအားလုံး', allAssignees: 'တာဝန်ခံအားလုံး', unassigned: 'တာဝန်မခွဲရသေး',
-
       introH: 'College၊ Training Centre၊ B2B၊ Agency၊ Uni နှင့် ကျောင်းများအတွက် CRM',
-
-      introD: 'Active 4-Stage Pipeline၊ ဝန်ထမ်း Add/Edit/Remove၊ အရစ်ကျ ငွေသွင်းမှတ်တမ်း၊ Calendar Date Range နှင့် Bulk Assign စနစ်များ အပြည့်အစုံ ပါဝင်ပါသည်။',
-
+      introD: 'Active 4-Stage Pipeline၊ ဝန်ထမ်းစီမံခန့်ခွဲမှု (Add/Edit/Remove Staff)၊ အရစ်ကျငွေသွင်းမှတ်တမ်း၊ Calendar Date Range နှင့် Overdue Alert များ အပြည့်အစုံ ပါဝင်ပါသည်။',
       introStart: 'စတင်စမ်းသုံးမည်',
-
       introF1T: 'Active 4-Stage Pipeline', introF1D: 'လက်ရှိလိုက်နေဆဲ Lead များကိုသာ ပြသပြီး Won / Lost ကို သပ်ရပ်စွာ ခွဲခြားခြင်း',
-
-      introF2T: 'သင်တန်း၊ အတန်း နှင့် Academic Year / Intake', introF2D: 'Text box ဖြင့် လွတ်လပ်စွာ ရိုက်ထည့်နိုင်ပြီး ကျောင်း/College/Uni များအတွက် Intake ထည့်နိုင်ခြင်း',
-
-      introF3T: 'Assigned To (+ Staff) နှင့် Bulk Assign', introF3D: 'ဝန်ထမ်းအသစ်ထည့်ခြင်း/ပြင်ခြင်း/ဖယ်ရှားခြင်း နှင့် အစုလိုက် တာဝန်ခွဲခြင်း'
-
+      introF2T: 'Assigned To (လူအသစ်ထည့် / ပြင် / ဖယ်ရှား)', introF2D: 'ဝန်ထမ်း/Counselor စာရင်းကို အလွယ်တကူ တိုးနိုင်၊ ပြင်နိုင်၊ ဖယ်ရှားနိုင်ပြီး အစုလိုက် Assign လွှဲနိုင်ခြင်း',
+      introF3T: '2-Click Range Calendar & Overdue Alerts', introF3D: 'View အားလုံးကို Calendar ဖြင့် ရွေးချယ်ကြည့်ခြင်း၊ ရက်လွန် Follow-up သတိပေးခြင်းနှင့် ဖုန်းနံပါတ်တူ စစ်ဆေးခြင်း'
     }
-
   };
-
-
 
   const $ = id => document.getElementById(id);
-
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-
   const normPhone = p => String(p ?? '').replace(/[^0-9+]/g, '').trim();
-
   const money = n => new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(Math.round(Number(n) || 0)) + ' MMK';
-
   const todayStr = () => {
-
     const d = new Date();
-
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-
   };
 
-
-
   let activeBiz = 'college';
-
   let activeBranch = 'main';
-
   let activePage = 'pipeline';
-
   let calStart = '';
-
   let calEnd = '';
-
   let calYM = '2026-11';
-
   let selectedLeadIds = new Set();
-
   let db = { branches: ['Main Branch', 'Branch 2'], team: [], leads: [], activities: [], quotations: [], nextId: 100 };
 
-
-
   function storageKey(biz = activeBiz, br = activeBranch) {
-
     return `ideathit-crm-v2-${biz}-${br}`;
-
   }
-
-
 
   function seedBranchData(biz, brName) {
-
     const cfg = BIZ_CONFIG[biz] || BIZ_CONFIG.college;
-
     const scale = brName === 'Main Branch' ? 1 : 0.65;
-
     let idSeq = 1;
-
     const leads = cfg.leads.map((l, idx) => ({
-
       id: 'LD-' + String(idSeq++).padStart(4, '0'),
-
       name: brName === 'Main Branch' ? l.name : `${l.name} (${brName.split(' ')[0]})`,
-
       phone: brName === 'Main Branch' ? l.phone : l.phone.slice(0, -2) + String(10 + idx),
-
       program: l.program,
-
       batch: l.batch,
-
       academic: l.academic || '',
-
       stage: l.stage,
-
       assignee: l.assignee || cfg.team[0] || 'Unassigned',
-
       priority: l.priority || 'Warm',
-
       fee: l.fee == null ? null : Math.round(l.fee * scale),
-
       payStatus: l.payStatus || 'Unpaid',
-
       paidAmount: l.paidAmount ? Math.round(l.paidAmount * scale) : 0,
-
       payments: Array.isArray(l.payments) ? l.payments.map(p => ({ ...p, amount: Math.round(p.amount * scale) })) : [],
-
       lostReason: '',
-
       source: l.source || 'Facebook',
-
       createdAt: l.createdAt || '2026-11-28',
-
       notes: l.notes || '',
-
       activities: [
-
         { id: 'ACT-' + (idx + 1), type: 'Note', text: l.notes || 'Lead recorded', at: (l.createdAt || '2026-11-28') + ' 10:00' }
-
       ]
-
     }));
-
-
 
     const activities = leads.filter(x => !['Closed Won', 'Lost'].includes(x.stage)).map((l, i) => ({
-
       id: 'TSK-' + (i + 1),
-
       leadId: l.id,
-
       leadName: l.name,
-
       phone: l.phone,
-
       type: i % 2 === 0 ? 'Call' : 'Viber',
-
       dueDate: i === 0 ? '2026-11-27' : '2026-11-30',
-
       note: `Follow up on ${l.program || 'inquiry'} (${l.assignee})`,
-
       done: false
-
     }));
-
-
 
     const quotations = leads.slice(0, 2).map((l, i) => ({
-
       id: 'QT-' + String(i + 1).padStart(3, '0'),
-
       date: '2026-11-27',
-
       leadId: l.id,
-
       leadName: l.name,
-
       title: `${l.program || 'Program'} — ${l.batch || 'Standard'}`,
-
       amount: l.fee || 1500000,
-
       status: i === 0 ? 'Sent' : 'Accepted'
-
     }));
 
-
-
     return {
-
       branches: ['Main Branch', 'Branch 2'],
-
       team: [...cfg.team],
-
       leads,
-
       activities,
-
       quotations,
-
       nextId: idSeq + 20
-
     };
-
   }
-
-
 
   function loadState(biz = activeBiz, br = activeBranch) {
-
     try {
-
       const raw = localStorage.getItem(storageKey(biz, br));
-
       if (raw) {
-
         const parsed = JSON.parse(raw);
-
-        if (parsed && Array.isArray(parsed.leads)) {
-
-          if (!Array.isArray(parsed.team)) parsed.team = [...(BIZ_CONFIG[biz]?.team || [])];
-
-          return parsed;
-
-        }
-
+        if (parsed && Array.isArray(parsed.leads)) return parsed;
       }
-
     } catch (_) {}
-
     const brLabel = br === 'main' ? 'Main Branch' : br;
-
     const seeded = seedBranchData(biz, brLabel);
-
     saveState(seeded, biz, br);
-
     return seeded;
-
   }
-
-
 
   function saveState(obj = db, biz = activeBiz, br = activeBranch) {
-
     try { localStorage.setItem(storageKey(biz, br), JSON.stringify(obj)); } catch (_) {}
-
   }
-
-
 
   function toast(msg, isErr = false) {
-
     const el = $('toast');
-
     if (!el) return;
-
     el.textContent = msg;
-
     el.style.background = isErr ? '#3b1219' : '#112a21';
-
     el.style.borderColor = isErr ? '#fb7185' : '#34d399';
-
     el.classList.remove('hidden');
-
     clearTimeout(toast._t);
-
     toast._t = setTimeout(() => el.classList.add('hidden'), 2800);
-
   }
-
-
 
   function currentLang() {
-
     return document.documentElement.lang === 'my' ? 'my' : 'en';
-
   }
-
-
 
   function applyLang(lang) {
-
     const l = lang === 'my' ? 'my' : 'en';
-
     document.documentElement.lang = l;
-
     if ($('langSelect')) $('langSelect').value = l;
-
     try { localStorage.setItem('ideathit_crm_lang', l); } catch (_) {}
 
-
-
     const t = I18N[l];
-
     $('navPipelineLbl').textContent = t.navPipeline;
-
     $('navLeadsLbl').textContent = t.navLeads;
-
     $('navActLbl').textContent = t.navAct;
-
     $('navQuoteLbl').textContent = t.navQuote;
-
     $('navDashLbl').textContent = t.navDash;
-
     $('pageTitle').textContent = t.titles[activePage] || t.titles.pipeline;
-
     $('pipeHeading').textContent = t.pipeHeading;
-
     $('leadsHeading').textContent = t.leadsHeading;
-
-    $('actHeading').firstChild.textContent = t.actHeading + ' ';
-
+    $('actHeading').textContent = t.actHeading;
     $('quoteHeading').textContent = t.quoteHeading;
-
     $('openNewLeadBtn').textContent = t.newLead;
-
     $('openNewLeadBtn2').textContent = t.newLead;
-
     $('lblShowClosed').textContent = t.showClosed;
-
     $('introHeading').textContent = t.introH;
-
     $('introDesc').textContent = t.introD;
-
     $('introStartBtn').textContent = t.introStart;
-
     $('introF1Title').textContent = t.introF1T; $('introF1Desc').textContent = t.introF1D;
-
     $('introF2Title').textContent = t.introF2T; $('introF2Desc').textContent = t.introF2D;
-
     $('introF3Title').textContent = t.introF3T; $('introF3Desc').textContent = t.introF3D;
 
-
-
     refreshAssigneeSelects();
-
     updateCalendarButtonLabel();
-
     renderAll();
+  }
 
+  function resolveEffectiveTheme(mode) {
+    if (mode === 'light' || mode === 'dark') return mode;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
   }
 
 
-
-  function applyTheme(theme) {
-
-    const th = theme === 'light' ? 'light' : 'dark';
-
-    document.documentElement.dataset.theme = th;
-
-    if ($('themeBtn')) $('themeBtn').textContent = th === 'dark' ? '☼' : '☾';
-
-    try { localStorage.setItem('ideathit_crm_theme', th); } catch (_) {}
-
+  function applyLogoVariant(variant) {
+    const v = ['adaptive', 'badge', 'monochrome'].includes(variant) ? variant : 'adaptive';
+    document.documentElement.dataset.logoVariant = v;
+    if ($('logoVariantSelect')) $('logoVariantSelect').value = v;
+    try { localStorage.setItem('ideathit_crm_logo_variant', v); } catch (_) {}
   }
 
-
+  function applyTheme(mode) {
+    const m = (mode === 'light' || mode === 'dark' || mode === 'auto') ? mode : 'auto';
+    const effective = resolveEffectiveTheme(m);
+    document.documentElement.dataset.theme = effective;
+    document.documentElement.dataset.themeMode = m;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', effective === 'light' ? '#f4f6fb' : '#0b0d11');
+    if ($('themeSelect')) $('themeSelect').value = m;
+    if ($('themeIcon')) $('themeIcon').textContent = effective === 'light' ? '☼' : '☾';
+    if ($('introThemeBtn')) $('introThemeBtn').textContent = effective === 'light' ? '☾ Dark' : '☼ Light';
+    try { localStorage.setItem('ideathit_crm_theme', m); } catch (_) {}
+  }
 
   function branchSlug(name) {
-
     return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'branch';
-
   }
-
-
 
   function refreshBranchSelect() {
-
     const sel = $('branchSelect');
-
     if (!sel) return;
-
     const list = db.branches && db.branches.length ? db.branches : ['Main Branch'];
-
     sel.innerHTML = list.map(b => {
-
       const slug = b === 'Main Branch' ? 'main' : branchSlug(b);
-
       return `<option value="${esc(slug)}" ${slug === activeBranch ? 'selected' : ''}>${esc(b)}</option>`;
-
     }).join('');
-
     const curLabel = list.find(b => (b === 'Main Branch' ? 'main' : branchSlug(b)) === activeBranch) || list[0];
-
     const bizObj = BIZ_CONFIG[activeBiz] || BIZ_CONFIG.college;
-
     if ($('sidebarTag')) $('sidebarTag').textContent = `${bizObj.nameEn.toUpperCase()} · ${curLabel.toUpperCase()}`;
-
   }
-
-
 
   function refreshAssigneeSelects() {
-
     const l = currentLang();
-
     const team = Array.isArray(db.team) ? db.team : [];
-
     const gSel = $('globalAssigneeFilter');
-
     if (gSel) {
-
       const prev = gSel.value || 'All';
-
       gSel.innerHTML = `<option value="All">${esc(I18N[l].allAssignees)}</option>` +
-
         team.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('') +
-
         `<option value="Unassigned">${esc(I18N[l].unassigned)}</option>`;
-
       gSel.value = [...gSel.options].some(o => o.value === prev) ? prev : 'All';
-
     }
-
     for (const id of ['nlAssignee', 'editLeadAssignee', 'bulkAssigneeSelect']) {
-
       const el = $(id);
-
       if (!el) continue;
-
       const cur = el.value;
-
-      const prefix = id === 'bulkAssigneeSelect' ? `<option value="">Assign To...</option>` : '';
-
+      const prefix = id === 'bulkAssigneeSelect' ? `<option value="">— Assign Selected To —</option>` : '';
       el.innerHTML = prefix + team.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('') +
-
         `<option value="Unassigned">${esc(I18N[l].unassigned)}</option>`;
-
       if (cur && [...el.options].some(o => o.value === cur)) el.value = cur;
-
     }
-
   }
-
-
 
   function applyBizFieldLabels() {
-
     const cfg = BIZ_CONFIG[activeBiz] || BIZ_CONFIG.college;
-
     if ($('lblNlProgram')) $('lblNlProgram').textContent = `${cfg.progLbl} (Optional)`;
-
     if ($('lblNlBatch')) $('lblNlBatch').textContent = `${cfg.batchLbl} (Optional)`;
-
     if ($('lblEditProgram')) $('lblEditProgram').textContent = cfg.progLbl;
-
     if ($('lblEditBatch')) $('lblEditBatch').textContent = cfg.batchLbl;
-
     if ($('nlAcademicWrap')) $('nlAcademicWrap').classList.toggle('hidden', !cfg.hasAcademic);
-
     if ($('editAcademicWrap')) $('editAcademicWrap').classList.toggle('hidden', !cfg.hasAcademic);
-
   }
-
-
 
   function normRange() {
-
     if (calStart && calEnd && calStart > calEnd) return [calEnd, calStart];
-
     return [calStart, calEnd];
-
   }
-
-
 
   function updateCalendarButtonLabel() {
-
     const [s, e] = normRange();
-
     const lbl = $('globalCalLabel');
-
     if (!lbl) return;
-
     if (s && e) lbl.textContent = s === e ? s : `${s} → ${e}`;
-
     else if (s) lbl.textContent = `${s} → ...`;
-
     else lbl.textContent = I18N[currentLang()].allDates;
-
   }
-
-
 
   function renderGlobalCalendar() {
-
     const box = $('globalCalPanel');
-
     if (!box || box.classList.contains('hidden')) return;
-
     const [yStr, mStr] = calYM.split('-');
-
     const year = Number(yStr) || 2026;
-
     const monthIdx = Math.min(11, Math.max(0, (Number(mStr) || 11) - 1));
-
     const firstDow = new Date(year, monthIdx, 1).getDay();
-
     const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
-
     const monthTitle = new Date(year, monthIdx, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' });
-
     const [rStart, rEnd] = normRange();
-
     const tDay = todayStr();
 
-
-
     const countByDay = {};
-
     db.leads.forEach(ld => {
-
       if (ld.createdAt) countByDay[ld.createdAt] = (countByDay[ld.createdAt] || 0) + 1;
-
     });
-
-
 
     let cells = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(d => `<div class="cal-dow">${d}</div>`).join('');
-
     for (let i = 0; i < firstDow; i++) cells += `<div class="cal-day empty"></div>`;
-
     for (let day = 1; day <= daysInMonth; day++) {
-
       const ds = `${year}-${String(monthIdx + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-
       const cnt = countByDay[ds] || 0;
-
       const cls = [
-
         'cal-day',
-
         cnt > 0 ? 'has-data' : '',
-
         rStart && ds === rStart ? 'range-start' : '',
-
         rEnd && ds === rEnd ? 'range-end' : '',
-
         rStart && rEnd && ds > rStart && ds < rEnd ? 'in-range' : '',
-
         ds === tDay ? 'today' : ''
-
       ].filter(Boolean).join(' ');
-
       cells += `<button type="button" class="${cls}" data-calday="${ds}"><span>${day}</span>${cnt ? `<small>${cnt} lead${cnt > 1 ? 's' : ''}</small>` : ''}</button>`;
-
     }
-
-
 
     box.innerHTML = `
-
       <div class="cal-hint">
-
         <span>📅 <b>${esc(rStart ? (rEnd ? `${rStart} → ${rEnd}` : `${rStart} → pick end date`) : 'Click start date, then end date')}</b></span>
-
         <button type="button" class="btn small" id="clearCalRangeBtn">Clear Dates</button>
-
       </div>
-
       <div class="cal-head">
-
         <button type="button" class="btn small" id="calPrevBtn">‹</button>
-
         <strong>${esc(monthTitle)}</strong>
-
         <button type="button" class="btn small" id="calNextBtn">›</button>
-
       </div>
-
       <div class="cal-grid">${cells}</div>
-
     `;
 
-
-
     $('calPrevBtn').onclick = () => {
-
       const d = new Date(year, monthIdx - 1, 1);
-
       calYM = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-
       renderGlobalCalendar();
-
     };
-
     $('calNextBtn').onclick = () => {
-
       const d = new Date(year, monthIdx + 1, 1);
-
       calYM = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
-
       renderGlobalCalendar();
-
     };
-
     $('clearCalRangeBtn').onclick = () => {
-
       calStart = ''; calEnd = '';
-
       updateCalendarButtonLabel();
-
       renderGlobalCalendar();
-
       renderAll();
-
     };
-
     box.querySelectorAll('[data-calday]').forEach(btn => {
-
       btn.onclick = () => {
-
         const picked = btn.dataset.calday;
-
         if (!calStart || (calStart && calEnd)) { calStart = picked; calEnd = ''; }
-
         else if (picked === calStart) { calEnd = picked; }
-
         else { [calStart, calEnd] = calStart > picked ? [picked, calStart] : [calStart, picked]; }
-
         updateCalendarButtonLabel();
-
         renderGlobalCalendar();
-
         renderAll();
-
       };
-
     });
-
   }
-
-
 
   function passesGlobalFilters(lead) {
-
     const assignee = $('globalAssigneeFilter') ? $('globalAssigneeFilter').value : 'All';
-
     if (assignee !== 'All') {
-
       const curA = lead.assignee || 'Unassigned';
-
       if (curA !== assignee) return false;
-
     }
-
     const [s, e] = normRange();
-
     if (s && e && (lead.createdAt < s || lead.createdAt > e)) return false;
-
     if (s && !e && lead.createdAt < s) return false;
-
     return true;
-
   }
-
-
-
-  function getOverdueTasks() {
-
-    const t = todayStr();
-
-    return db.activities.filter(a => !a.done && a.dueDate && a.dueDate < t);
-
-  }
-
-
 
   function updateSidebarCounts() {
-
     const activeLeads = db.leads.filter(l => ACTIVE_STAGES.includes(l.stage));
-
     const pendingTasks = db.activities.filter(a => !a.done);
-
-    const overdueTasks = getOverdueTasks();
-
     const openQuotes = db.quotations.filter(q => q.status === 'Sent');
-
     if ($('cntPipeline')) $('cntPipeline').textContent = String(activeLeads.length);
-
     if ($('cntLeads')) $('cntLeads').textContent = String(db.leads.length);
-
     if ($('cntAct')) $('cntAct').textContent = String(pendingTasks.length);
-
     if ($('cntQuote')) $('cntQuote').textContent = String(openQuotes.length);
-
-    const ob = $('overdueActBadge');
-
-    if (ob) {
-
-      ob.textContent = `${overdueTasks.length} Overdue`;
-
-      ob.classList.toggle('hidden', overdueTasks.length === 0);
-
-    }
-
   }
-
-
 
   function payBadge(status) {
-
     if (status === 'Full Paid') return `<span class="badge green">Full Paid</span>`;
-
     if (status === 'Deposit Paid') return `<span class="badge amber">Deposit Paid</span>`;
-
     return `<span class="badge gray">Unpaid</span>`;
-
   }
 
-
-
   function renderPipeline() {
-
     const q = ($('pipeSearch')?.value || '').trim().toLowerCase();
-
     const prio = $('pipePriorityFilter')?.value || 'All';
-
     const showClosed = Boolean($('showClosedOnBoard')?.checked);
 
-
-
     const stages = showClosed ? [...ACTIVE_STAGES, 'Closed Won', 'Lost'] : ACTIVE_STAGES;
-
     const board = $('kanbanBoard');
-
     if (!board) return;
 
-
-
     board.style.gridTemplateColumns = showClosed
-
       ? 'repeat(auto-fit, minmax(240px, 1fr))'
-
       : 'repeat(4, minmax(0, 1fr))';
 
-
-
     board.innerHTML = stages.map((st, idx) => {
-
       const meta = STAGE_META[st] || { color: '#94a0b8', badge: 'gray' };
-
       const cards = db.leads.filter(l => {
-
         if (l.stage !== st) return false;
-
         if (!passesGlobalFilters(l)) return false;
-
         if (prio !== 'All' && l.priority !== prio) return false;
-
         if (q) {
-
           const hay = `${l.name} ${l.phone} ${l.program} ${l.batch} ${l.academic} ${l.assignee}`.toLowerCase();
-
           if (!hay.includes(q)) return false;
-
         }
-
         return true;
-
       });
-
-
 
       const nextStage = idx < ACTIVE_STAGES.length - 1 ? ACTIVE_STAGES[idx + 1] : null;
 
-
-
       return `
-
         <div class="kanban-col">
-
           <div class="kanban-col-head">
-
             <div class="kanban-col-title">
-
               <span class="col-dot" style="background:${meta.color}"></span>
-
               <span>${esc(st)}</span>
-
             </div>
-
             <span class="col-count">${cards.length}</span>
-
           </div>
-
           <div class="kanban-cards">
-
             ${cards.length ? cards.map(l => {
-
               const feeTxt = l.fee != null && l.fee > 0 ? money(l.fee) : 'Fee: TBD';
-
               const prioBadge = l.priority === 'Hot' ? 'red' : l.priority === 'Warm' ? 'amber' : 'blue';
-
               return `
-
                 <article class="lead-card" data-openlead="${esc(l.id)}">
-
                   <div class="lead-card-top">
-
                     <div class="lead-name" title="${esc(l.name)}">${esc(l.name)}</div>
-
                     <div class="lead-card-actions">
-
                       <span class="badge ${prioBadge}">${esc(l.priority)}</span>
-
                       <button type="button" class="mini-edit-btn" data-editlead="${esc(l.id)}">✎ Edit</button>
-
                     </div>
-
                   </div>
-
                   <div class="lead-phone-row">
-
                     <span>📞 ${esc(l.phone)}</span>
-
                     <span class="quick-comm-group">
-
                       <button type="button" class="qcomm-btn" data-qcomm="${esc(l.id)}" data-ch="Call" title="Log Call">Call</button>
-
                       <button type="button" class="qcomm-btn" data-qcomm="${esc(l.id)}" data-ch="Viber" title="Log Viber">Viber</button>
-
                     </span>
-
                   </div>
-
                   ${(l.program || l.batch) ? `
-
                     <div class="lead-course-box">
-
                       <div class="lead-program">${esc(l.program || '—')}</div>
-
                       ${l.batch ? `<div class="lead-batch">${esc(l.batch)}</div>` : ''}
-
                     </div>
-
                   ` : ''}
-
                   <div class="lead-tags">
-
                     ${l.academic ? `<span class="badge purple">${esc(l.academic)}</span>` : ''}
-
-                    <span class="badge orange">👤 ${esc(l.assignee || 'Unassigned')}</span>
-
+                    <span class="badge orange">${esc(l.assignee || 'Unassigned')}</span>
                     <span class="badge green">${esc(feeTxt)}</span>
-
                   </div>
-
                   <div class="lead-card-foot">
-
                     <span class="muted" style="font-size:11px">🗓 ${esc(l.createdAt || '')}</span>
-
                     ${nextStage ? `<button type="button" class="btn small" data-advstage="${esc(l.id)}" data-next="${esc(nextStage)}">Next →</button>` : ''}
-
                   </div>
-
                   ${ACTIVE_STAGES.includes(l.stage) ? `
-
                     <div class="lead-outcome-bar">
-
                       <button type="button" class="btn small success" data-wonlead="${esc(l.id)}">✓ Won</button>
-
                       <button type="button" class="btn small danger" data-lostlead="${esc(l.id)}">✕ Lost</button>
-
                     </div>
-
                   ` : ''}
-
                 </article>
-
               `;
-
             }).join('') : '<div class="empty">—</div>'}
-
           </div>
-
         </div>
-
       `;
-
     }).join('');
-
-
 
     board.querySelectorAll('[data-openlead]').forEach(card => {
-
       card.addEventListener('click', e => {
-
         if (e.target.closest('button')) return;
-
         openDrawer(card.dataset.openlead);
-
       });
-
     });
-
     board.querySelectorAll('[data-editlead]').forEach(btn => {
-
       btn.addEventListener('click', e => { e.stopPropagation(); openDrawer(btn.dataset.editlead); });
-
     });
-
     board.querySelectorAll('[data-advstage]').forEach(btn => {
-
       btn.addEventListener('click', e => {
-
         e.stopPropagation();
-
         const ld = db.leads.find(x => x.id === btn.dataset.advstage);
-
         if (!ld) return;
-
         ld.stage = btn.dataset.next;
-
         addLeadActivity(ld, 'Stage', `Moved to ${ld.stage}`);
-
         saveState(); renderAll();
-
       });
-
     });
-
     board.querySelectorAll('[data-wonlead]').forEach(btn => {
-
       btn.addEventListener('click', e => {
-
         e.stopPropagation();
-
         const ld = db.leads.find(x => x.id === btn.dataset.wonlead);
-
         if (!ld) return;
-
         ld.stage = 'Closed Won';
-
         addLeadActivity(ld, 'Won', 'Marked Closed Won');
-
         saveState(); renderAll();
-
         toast(`${ld.name} marked Closed Won`);
-
       });
-
     });
-
     board.querySelectorAll('[data-lostlead]').forEach(btn => {
-
       btn.addEventListener('click', e => { e.stopPropagation(); openLostModal(btn.dataset.lostlead); });
-
     });
-
     board.querySelectorAll('[data-qcomm]').forEach(btn => {
-
       btn.addEventListener('click', e => {
-
         e.stopPropagation();
-
         const ld = db.leads.find(x => x.id === btn.dataset.qcomm);
-
         if (!ld) return;
-
         addLeadActivity(ld, btn.dataset.ch, `${btn.dataset.ch} logged with ${ld.phone}`);
-
         saveState();
-
         toast(`${btn.dataset.ch} logged for ${ld.name}`);
-
       });
-
     });
-
   }
 
-
-
-  function updateBulkBarUI() {
-
+  function updateBulkBar() {
     const bar = $('bulkActionBar');
-
     if (!bar) return;
-
     const cnt = selectedLeadIds.size;
-
     bar.classList.toggle('hidden', cnt === 0);
-
     if ($('bulkSelectedCount')) $('bulkSelectedCount').textContent = `${cnt} selected`;
-
   }
-
-
 
   function renderLeadsTable() {
-
     const q = ($('leadSearch')?.value || '').trim().toLowerCase();
-
     const st = $('leadStageFilter')?.value || 'All';
-
     const pay = $('leadPayFilter')?.value || 'All';
 
-
-
     const rows = db.leads.filter(l => {
-
       if (!passesGlobalFilters(l)) return false;
-
       if (st !== 'All' && l.stage !== st) return false;
-
       if (pay !== 'All' && (l.payStatus || 'Unpaid') !== pay) return false;
-
       if (q) {
-
         const hay = `${l.name} ${l.phone} ${l.program} ${l.batch} ${l.academic} ${l.assignee}`.toLowerCase();
-
         if (!hay.includes(q)) return false;
-
       }
-
       return true;
-
     });
-
-
 
     const tbody = $('leadsTableBody');
-
     if (!tbody) return;
-
     tbody.innerHTML = rows.length ? rows.map(l => {
-
       const meta = STAGE_META[l.stage] || { badge: 'gray' };
-
       const feeStr = l.fee != null && l.fee > 0 ? money(l.fee) : 'TBD';
-
       const checked = selectedLeadIds.has(l.id) ? 'checked' : '';
-
       return `
-
         <tr>
-
-          <td><input type="checkbox" data-sellead="${esc(l.id)}" ${checked} aria-label="Select ${esc(l.name)}"></td>
-
+          <td><input type="checkbox" class="lead-row-chk" data-chkid="${esc(l.id)}" ${checked}></td>
           <td>
-
             <b>${esc(l.name)}</b>
-
             <div class="muted" style="font-size:11.5px">📞 ${esc(l.phone)} · ${esc(l.source || '')}</div>
-
           </td>
-
           <td>
-
             <b>${esc(l.program || '—')}</b>
-
             <div class="muted" style="font-size:11.5px">${esc([l.batch, l.academic].filter(Boolean).join(' · ') || '—')}</div>
-
           </td>
-
           <td class="nowrap">
-
             <span class="badge ${meta.badge}">${esc(l.stage)}</span>
-
             ${l.lostReason ? `<div class="muted" style="font-size:10.5px;margin-top:2px">${esc(l.lostReason)}</div>` : ''}
-
           </td>
-
-          <td class="nowrap"><b>👤 ${esc(l.assignee || 'Unassigned')}</b></td>
-
+          <td class="nowrap"><b>${esc(l.assignee || 'Unassigned')}</b></td>
           <td class="nowrap">
-
             <span class="amt-cell">${esc(feeStr)}</span>
-
             <div style="margin-top:3px">${payBadge(l.payStatus || 'Unpaid')}</div>
-
           </td>
-
           <td class="action-cell">
-
             <button type="button" class="btn small" data-rowedit="${esc(l.id)}">✎ Edit</button>
-
           </td>
-
         </tr>
-
       `;
-
     }).join('') : '<tr><td colspan="7" class="empty">—</td></tr>';
 
-
-
-    tbody.querySelectorAll('[data-rowedit]').forEach(btn => {
-
-      btn.addEventListener('click', () => openDrawer(btn.dataset.rowedit));
-
-    });
-
-    tbody.querySelectorAll('[data-sellead]').forEach(chk => {
-
+    tbody.querySelectorAll('.lead-row-chk').forEach(chk => {
       chk.addEventListener('change', () => {
-
-        if (chk.checked) selectedLeadIds.add(chk.dataset.sellead);
-
-        else selectedLeadIds.delete(chk.dataset.sellead);
-
-        updateBulkBarUI();
-
+        if (chk.checked) selectedLeadIds.add(chk.dataset.chkid);
+        else selectedLeadIds.delete(chk.dataset.chkid);
+        updateBulkBar();
       });
-
     });
-
-    updateBulkBarUI();
-
+    tbody.querySelectorAll('[data-rowedit]').forEach(btn => {
+      btn.addEventListener('click', () => openDrawer(btn.dataset.rowedit));
+    });
+    updateBulkBar();
   }
-
-
 
   function renderActivities() {
-
     const statusFilter = $('actStatusFilter')?.value || 'Pending';
-
     const q = ($('actSearch')?.value || '').trim().toLowerCase();
-
     const [s, e] = normRange();
-
-    const t = todayStr();
-
-
+    const tDay = todayStr();
 
     const list = db.activities.filter(a => {
-
-      const isOverdue = !a.done && a.dueDate && a.dueDate < t;
-
+      const isOverdue = !a.done && a.dueDate && a.dueDate < tDay;
       if (statusFilter === 'Pending' && a.done) return false;
-
       if (statusFilter === 'Overdue' && !isOverdue) return false;
-
       if (statusFilter === 'Completed' && !a.done) return false;
-
       if (s && e && (a.dueDate < s || a.dueDate > e)) return false;
-
       if (s && !e && a.dueDate < s) return false;
-
       if (q && !`${a.leadName} ${a.note} ${a.type}`.toLowerCase().includes(q)) return false;
-
       return true;
-
     });
-
-
 
     const box = $('activitiesList');
-
     if (!box) return;
-
     box.innerHTML = list.length ? list.map(a => {
-
-      const isOverdue = !a.done && a.dueDate && a.dueDate < t;
-
+      const isOverdue = !a.done && a.dueDate && a.dueDate < tDay;
       const badgeCls = a.done ? 'green' : isOverdue ? 'red' : 'amber';
-
-      const badgeTxt = a.done ? 'Done' : isOverdue ? `Overdue (${a.dueDate})` : a.dueDate;
-
+      const badgeLbl = a.done ? 'Done' : isOverdue ? `Overdue · ${a.dueDate}` : a.dueDate;
       return `
-
         <div class="activity-item">
-
           <div>
-
-            <b>${esc(a.type)} · ${esc(a.leadName)} <span class="badge ${badgeCls}">${esc(badgeTxt)}</span></b>
-
+            <b>${esc(a.type)} · ${esc(a.leadName)}} <span class="badge ${badgeCls}">${esc(badgeLbl)}</span></b>
             <small>${esc(a.note)} · 📞 ${esc(a.phone || '')}</small>
-
           </div>
-
           <button type="button" class="btn small ${a.done ? '' : 'success'}" data-toggletask="${esc(a.id)}">${a.done ? 'Reopen' : '✓ Done'}</button>
-
         </div>
-
       `;
-
     }).join('') : '<div class="empty">—</div>';
 
-
-
     box.querySelectorAll('[data-toggletask]').forEach(btn => {
-
       btn.onclick = () => {
-
         const tsk = db.activities.find(x => x.id === btn.dataset.toggletask);
-
         if (!tsk) return;
-
         tsk.done = !tsk.done;
-
         saveState(); renderAll();
-
       };
-
     });
-
   }
-
-
 
   function renderQuotations() {
-
     const [s, e] = normRange();
-
     const rows = db.quotations.filter(q => {
-
       if (s && e && (q.date < s || q.date > e)) return false;
-
       if (s && !e && q.date < s) return false;
-
       return true;
-
     });
-
-
 
     const tbody = $('quotesTableBody');
-
     if (!tbody) return;
-
     tbody.innerHTML = rows.length ? rows.map(q => {
-
       const cls = q.status === 'Accepted' ? 'green' : q.status === 'Rejected' ? 'red' : 'amber';
-
       return `
-
         <tr>
-
           <td class="nowrap"><b>${esc(q.id)}</b></td>
-
           <td class="nowrap">${esc(q.date)}</td>
-
           <td><b>${esc(q.leadName)}</b></td>
-
           <td>${esc(q.title)}</td>
-
           <td class="amt-cell">${money(q.amount)}</td>
-
           <td class="nowrap"><span class="badge ${cls}">${esc(q.status)}</span></td>
-
           <td class="action-cell">
-
-            <button type="button" class="btn small" data-printq="${esc(q.id)}">🖨 View</button>
-
+            <button type="button" class="btn small" data-previewq="${esc(q.id)}">📄 View / Print</button>
             ${q.status === 'Sent' ? `<button type="button" class="btn small success" data-acceptq="${esc(q.id)}">Accept</button>` : ''}
-
           </td>
-
         </tr>
-
       `;
-
     }).join('') : '<tr><td colspan="7" class="empty">—</td></tr>';
 
-
-
-    tbody.querySelectorAll('[data-printq]').forEach(btn => {
-
-      btn.onclick = () => openQuotePrintPreview(btn.dataset.printq);
-
+    tbody.querySelectorAll('[data-previewq]').forEach(btn => {
+      btn.onclick = () => openQuotePreview(btn.dataset.previewq);
     });
-
     tbody.querySelectorAll('[data-acceptq]').forEach(btn => {
-
       btn.onclick = () => {
-
         const qt = db.quotations.find(x => x.id === btn.dataset.acceptq);
-
         if (!qt) return;
-
         qt.status = 'Accepted';
-
         const ld = db.leads.find(x => x.id === qt.leadId);
-
         if (ld) {
-
           if (ld.fee == null) ld.fee = qt.amount;
-
           if (ACTIVE_STAGES.includes(ld.stage)) ld.stage = 'Negotiation';
-
           addLeadActivity(ld, 'Quote', `Quotation ${qt.id} accepted (${money(qt.amount)})`);
-
         }
-
         saveState(); renderAll();
-
       };
-
     });
-
   }
 
-
-
-  function openQuotePrintPreview(quoteId) {
-
+  function openQuotePreview(quoteId) {
     const qt = db.quotations.find(x => x.id === quoteId);
-
     if (!qt) return;
-
-    const ld = db.leads.find(x => x.id === qt.leadId);
-
+    const ld = db.leads.find(x => x.id === qt.leadId) || {};
     const bizObj = BIZ_CONFIG[activeBiz] || BIZ_CONFIG.college;
-
-    const brLabel = (db.branches || []).find(b => (b === 'Main Branch' ? 'main' : branchSlug(b)) === activeBranch) || 'Main Branch';
-
-
-
     $('quotePrintSheet').innerHTML = `
-
-      <div class="print-sheet-head">
-
-        <div>
-
-          <div style="font-size:18px;font-weight:900;color:#111827"><span style="color:#ff5a1f">iDe</span>a Thit Digital Solution</div>
-
-          <div style="font-size:11px;color:#64748b">${esc(bizObj.nameEn)} CRM · ${esc(brLabel)}</div>
-
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0f172a;padding-bottom:12px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <svg width="36" height="36" viewBox="0 0 100 100"><use href="#it-logo-svg"/></svg>
+          <div>
+            <strong style="font-size:18px;display:block">iDea Thit · ${esc(bizObj.nameEn)}</strong>
+            <small style="color:#475569">Official Fee Quotation / Proposal</small>
+          </div>
         </div>
-
-        <div style="text-align:right">
-
-          <div style="font-size:16px;font-weight:800;color:#ff5a1f">QUOTATION</div>
-
-          <div style="font-size:12px"><b>${esc(qt.id)}</b> · ${esc(qt.date)}</div>
-
+        <div style="text-align:right;font-size:12px">
+          <strong>${esc(qt.id)}</strong><br>Date: ${esc(qt.date)}<br>Status: ${esc(qt.status)}
         </div>
-
       </div>
-
-      <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:10px">
-
-        <div>
-
-          <div style="font-size:11px;color:#64748b;text-transform:uppercase">Prepared For</div>
-
-          <div style="font-weight:800;font-size:14px">${esc(qt.leadName)}</div>
-
-          <div style="font-size:12px;color:#374151">${esc(ld ? ld.phone : '')}</div>
-
-        </div>
-
-        <div style="text-align:right">
-
-          <div style="font-size:11px;color:#64748b;text-transform:uppercase">Assigned To</div>
-
-          <div style="font-weight:700">${esc(ld ? (ld.assignee || 'Unassigned') : 'Unassigned')}</div>
-
-          <div style="font-size:12px;color:#374151">Status: <b>${esc(qt.status)}</b></div>
-
-        </div>
-
+      <div style="font-size:13px;line-height:1.6">
+        <strong>Prepared For:</strong> ${esc(qt.leadName)} ${ld.phone ? `(${esc(ld.phone)})` : ''}<br>
+        ${ld.academic ? `<strong>Intake / Term:</strong> ${esc(ld.academic)}<br>` : ''}
+        <strong>Assigned To:</strong> ${esc(ld.assignee || 'Sales & Admissions Team')}
       </div>
-
-      <table class="print-sheet-table">
-
-        <thead><tr><th>Description</th><th style="text-align:right">Amount</th></tr></thead>
-
+      <table style="width:100%;border-collapse:collapse;font-size:13px">
+        <thead>
+          <tr style="background:#f1f5f9">
+            <th style="padding:10px;text-align:left;border:1px solid #cbd5e1">Description</th>
+            <th style="padding:10px;text-align:right;border:1px solid #cbd5e1">Amount</th>
+          </tr>
+        </thead>
         <tbody>
-
-          <tr><td><b>${esc(qt.title)}</b>${ld && ld.academic ? `<div style="font-size:11px;color:#64748b">${esc(ld.academic)}</div>` : ''}</td><td style="text-align:right;font-weight:800">${money(qt.amount)}</td></tr>
-
+          <tr>
+            <td style="padding:10px;border:1px solid #cbd5e1">${esc(qt.title)}</td>
+            <td style="padding:10px;text-align:right;border:1px solid #cbd5e1;font-weight:800">${money(qt.amount)}</td>
+          </tr>
         </tbody>
-
       </table>
-
-      <div style="text-align:right;font-size:16px;font-weight:900;color:#111827;margin-top:10px">
-
-        Total: <span style="color:#ff5a1f">${money(qt.amount)}</span>
-
-      </div>
-
     `;
-
-    $('printQuoteModal').classList.remove('hidden');
-
+    $('quotePreviewModal').classList.remove('hidden');
   }
-
-
 
   function renderBarList(containerId, items, maxVal, formatVal = v => String(v)) {
-
     const el = $(containerId);
-
     if (!el) return;
-
     const cap = Math.max(maxVal || 1, 1);
-
     el.innerHTML = items.length ? items.map(([label, val]) => `
-
       <div class="bar">
-
         <label title="${esc(label)}">${esc(label)}</label>
-
         <div class="bar-track"><div class="bar-fill" style="width:${Math.min(100, (Number(val) / cap) * 100)}%"></div></div>
-
         <strong>${esc(formatVal(val))}</strong>
-
       </div>
-
     `).join('') : '<div class="empty">—</div>';
-
   }
-
-
 
   function renderDashboard() {
-
     const filtered = db.leads.filter(passesGlobalFilters);
-
     const active = filtered.filter(l => ACTIVE_STAGES.includes(l.stage));
-
     const won = filtered.filter(l => l.stage === 'Closed Won');
-
     const lost = filtered.filter(l => l.stage === 'Lost');
-
-    const overdueCnt = getOverdueTasks().length;
-
-
+    const tDay = todayStr();
+    const overdueCnt = db.activities.filter(a => !a.done && a.dueDate && a.dueDate < tDay).length;
 
     const activeVal = active.reduce((a, l) => a + (Number(l.fee) || 0), 0);
-
     const wonRev = won.reduce((a, l) => a + (Number(l.fee) || 0), 0);
-
     const paidSum = filtered.reduce((a, l) => a + (Number(l.paidAmount) || 0), 0);
-
     const totalContracted = won.reduce((a, l) => a + (Number(l.fee) || 0), 0);
-
     const balanceDue = Math.max(0, totalContracted - paidSum);
-
     const decided = won.length + lost.length;
-
     const winRate = decided > 0 ? Math.round((won.length / decided) * 100) : 0;
 
-
-
     $('mActiveCount').textContent = String(active.length);
-
     $('mActiveValue').textContent = money(activeVal);
-
     $('mWonRevenue').textContent = money(wonRev);
-
     $('mWonCount').textContent = `${won.length} won`;
-
     $('mPaidTotal').textContent = money(paidSum);
-
     $('mBalanceTotal').textContent = `Bal: ${money(balanceDue)}`;
-
     $('mWinRate').textContent = `${winRate}%`;
-
     $('mLostCount').textContent = `Lost: ${lost.length} · Overdue: ${overdueCnt}`;
 
-
-
     const byAss = {};
-
     filtered.forEach(l => { const k = l.assignee || 'Unassigned'; byAss[k] = (byAss[k] || 0) + 1; });
-
     const assEntries = Object.entries(byAss).sort((a, b) => b[1] - a[1]);
-
     renderBarList('assigneeStats', assEntries, Math.max(...assEntries.map(x => x[1]), 1), v => `${v} leads`);
 
-
-
     const byLost = {};
-
     lost.forEach(l => { const r = l.lostReason || 'Unspecified'; byLost[r] = (byLost[r] || 0) + 1; });
-
     const lostEntries = Object.entries(byLost).sort((a, b) => b[1] - a[1]);
-
     renderBarList('lostReasonStats', lostEntries, Math.max(...lostEntries.map(x => x[1]), 1), v => `${v}`);
 
-
-
     const byPay = { 'Full Paid': 0, 'Deposit Paid': 0, 'Unpaid': 0 };
-
     filtered.forEach(l => { const p = l.payStatus || 'Unpaid'; byPay[p] = (byPay[p] || 0) + 1; });
-
     renderBarList('paymentStats', Object.entries(byPay), Math.max(...Object.values(byPay), 1), v => `${v}`);
 
-
-
     const byProg = {};
-
     filtered.forEach(l => { const pr = l.program || 'General Inquiry'; byProg[pr] = (byProg[pr] || 0) + 1; });
-
     const progEntries = Object.entries(byProg).sort((a, b) => b[1] - a[1]).slice(0, 6);
-
     renderBarList('programStats', progEntries, Math.max(...progEntries.map(x => x[1]), 1), v => `${v}`);
-
   }
-
-
 
   function renderAll() {
-
     updateSidebarCounts();
-
     renderPipeline();
-
     renderLeadsTable();
-
     renderActivities();
-
     renderQuotations();
-
     renderDashboard();
-
   }
-
-
 
   function showPage(page) {
-
     activePage = page;
-
     for (const p of ['pipeline', 'leads', 'activities', 'quotations', 'dashboard']) {
-
       const sec = $('page-' + p);
-
       if (sec) sec.classList.toggle('hidden', p !== page);
-
       const btn = $('nav-' + p);
-
       if (btn) btn.classList.toggle('active', p === page);
-
     }
-
     if ($('pageTitle')) $('pageTitle').textContent = I18N[currentLang()].titles[page] || page;
-
     renderAll();
-
   }
-
-
 
   function addLeadActivity(lead, type, text) {
-
     if (!Array.isArray(lead.activities)) lead.activities = [];
-
     lead.activities.unshift({
-
       id: 'ACT-' + (db.nextId++),
-
       type,
-
       text,
-
       at: new Date().toISOString().replace('T', ' ').slice(0, 16)
-
     });
-
   }
-
-
-
-  function renderDrawerPayments(ld) {
-
-    const box = $('drawerPaymentsList');
-
-    if (!box) return;
-
-    const pays = Array.isArray(ld.payments) ? ld.payments : [];
-
-    const fee = Number(ld.fee) || 0;
-
-    const paid = Number(ld.paidAmount) || 0;
-
-    const bal = Math.max(0, fee - paid);
-
-    if ($('drawerBalanceBadge')) {
-
-      $('drawerBalanceBadge').textContent = fee > 0 ? `Balance: ${money(bal)}` : `Paid: ${money(paid)}`;
-
-    }
-
-    box.innerHTML = pays.length ? pays.map(p => `
-
-      <div class="activity-item">
-
-        <div><b>${money(p.amount)}</b><small>${esc(p.note || 'Payment')}</small></div>
-
-        <small>${esc(p.date)}</small>
-
-      </div>
-
-    `).join('') : '<div class="muted" style="font-size:11.5px">No installment records yet.</div>';
-
-  }
-
-
 
   function openDrawer(leadId) {
-
     const ld = db.leads.find(x => x.id === leadId);
-
     if (!ld) return;
-
     refreshAssigneeSelects();
-
     applyBizFieldLabels();
-
-
 
     $('editLeadId').value = ld.id;
-
     $('drawerTitle').textContent = ld.name;
-
     $('drawerSubtitle').textContent = `${ld.id} · Created ${ld.createdAt || ''}`;
-
     $('editLeadName').value = ld.name;
-
     $('editLeadPhone').value = ld.phone;
-
     $('editLeadProgram').value = ld.program || '';
-
     $('editLeadBatch').value = ld.batch || '';
-
     $('editLeadAcademic').value = ld.academic || '';
-
     $('editLeadStage').value = ld.stage || 'New Lead';
-
     $('editLeadAssignee').value = ld.assignee || 'Unassigned';
-
     $('editLeadPriority').value = ld.priority || 'Warm';
-
     $('editLeadFee').value = ld.fee != null ? String(ld.fee) : '';
-
     $('editLeadPayStatus').value = ld.payStatus || 'Unpaid';
-
     $('editLeadPaidAmt').value = String(Number(ld.paidAmount) || 0);
-
     $('editLeadLostReason').value = ld.lostReason || '';
-
     $('editLeadNotes').value = ld.notes || '';
 
-
-
     const cleanNum = normPhone(ld.phone);
-
     $('drawerQuickCommBar').innerHTML = `
-
       <a class="btn small success" href="tel:${esc(cleanNum)}" data-logdrawer="Call" style="text-decoration:none">📞 Call</a>
-
       <a class="btn small" href="viber://chat?number=${esc(cleanNum)}" data-logdrawer="Viber" style="text-decoration:none">💬 Viber</a>
-
       <a class="btn small" href="https://t.me/+${esc(cleanNum.replace(/^\+/, ''))}" target="_blank" rel="noopener noreferrer" data-logdrawer="Telegram" style="text-decoration:none">✈️ Telegram</a>
-
     `;
-
     $('drawerQuickCommBar').querySelectorAll('[data-logdrawer]').forEach(a => {
-
       a.addEventListener('click', () => {
-
         addLeadActivity(ld, a.dataset.logdrawer, `${a.dataset.logdrawer} initiated (${ld.phone})`);
-
         saveState();
-
         renderDrawerActivities(ld);
-
       });
-
     });
-
-
 
     renderDrawerPayments(ld);
-
     renderDrawerActivities(ld);
-
     $('leadDrawerOverlay').classList.remove('hidden');
-
   }
 
-
+  function renderDrawerPayments(ld) {
+    const box = $('drawerPaymentsList');
+    if (!box) return;
+    if (!Array.isArray(ld.payments)) ld.payments = [];
+    const totalFee = Number(ld.fee) || 0;
+    const paid = Number(ld.paidAmount) || 0;
+    const bal = Math.max(0, totalFee - paid);
+    if ($('drawerBalanceBadge')) {
+      $('drawerBalanceBadge').textContent = totalFee > 0 ? `Balance: ${money(bal)}` : 'Fee: TBD';
+    }
+    box.innerHTML = ld.payments.length ? ld.payments.map(p => `
+      <div class="activity-item">
+        <div><b>${money(p.amount)}</b><small>${esc(p.note || 'Installment')}</small></div>
+        <small class="nowrap">${esc(p.date)}</small>
+      </div>
+    `).join('') : '<div class="muted" style="font-size:11.5px">No installment records yet.</div>';
+  }
 
   function renderDrawerActivities(ld) {
-
     const box = $('drawerActivitiesList');
-
     if (!box) return;
-
     const acts = Array.isArray(ld.activities) ? ld.activities : [];
-
     box.innerHTML = acts.length ? acts.map(a => `
-
       <div class="activity-item">
-
         <div><b>${esc(a.type)}</b><small>${esc(a.text)}</small></div>
-
         <small style="white-space:nowrap">${esc(a.at)}</small>
-
       </div>
-
     `).join('') : '<div class="empty">—</div>';
-
   }
-
-
 
   function closeDrawer() {
-
     $('leadDrawerOverlay').classList.add('hidden');
-
   }
-
-
 
   function openNewLeadModal() {
-
     refreshAssigneeSelects();
-
     applyBizFieldLabels();
-
     $('newLeadForm').reset();
-
     $('nlDuplicateAlert').classList.add('hidden');
-
     $('newLeadModal').classList.remove('hidden');
-
     $('nlName').focus();
-
   }
-
-
 
   function checkDuplicatePhone(phoneVal) {
-
     const np = normPhone(phoneVal);
-
     const alertBox = $('nlDuplicateAlert');
-
     if (!alertBox) return;
-
     if (np.length < 6) { alertBox.classList.add('hidden'); return; }
-
     const match = db.leads.find(l => normPhone(l.phone) === np);
-
     if (match) {
-
       alertBox.textContent = `Duplicate phone detected: already exists under "${match.name}" (${match.stage}).`;
-
       alertBox.classList.remove('hidden');
-
     } else {
-
       alertBox.classList.add('hidden');
-
     }
-
   }
-
-
 
   function openLostModal(leadId) {
-
     $('lostTargetId').value = leadId;
-
     $('lostReasonSelect').value = 'High Fee / Price';
-
     $('lostModal').classList.remove('hidden');
-
   }
 
-
+  function openTeamModal() {
+    renderTeamList();
+    $('teamModal').classList.remove('hidden');
+    $('newTeamMemberName')?.focus();
+  }
 
   function switchBusiness(biz) {
-
     if (!BIZ_CONFIG[biz]) return;
-
     activeBiz = biz;
-
     selectedLeadIds.clear();
-
     try { localStorage.setItem('ideathit_crm_biz', biz); } catch (_) {}
-
     db = loadState(activeBiz, activeBranch);
-
     if ($('bizSelect')) $('bizSelect').value = biz;
-
     document.querySelectorAll('.biz-card').forEach(c => c.classList.toggle('active', c.dataset.biz === biz));
-
     refreshBranchSelect();
-
     refreshAssigneeSelects();
-
     applyBizFieldLabels();
-
     renderAll();
-
   }
-
-
 
   function switchBranch(slug) {
-
     activeBranch = slug || 'main';
-
     selectedLeadIds.clear();
-
     db = loadState(activeBiz, activeBranch);
-
     refreshBranchSelect();
-
     refreshAssigneeSelects();
-
     renderAll();
-
   }
-
-
-
-  function openTeamManager() {
-
-    renderTeamList();
-
-    $('teamModal').classList.remove('hidden');
-
-    $('newTeamMemberName')?.focus();
-
-  }
-
-
 
   function wireEvents() {
-
     document.querySelectorAll('.nav button[data-page]').forEach(b => {
-
       b.addEventListener('click', () => showPage(b.dataset.page));
-
     });
-
-
 
     $('bizSelect')?.addEventListener('change', e => switchBusiness(e.target.value));
-
     document.querySelectorAll('.biz-card').forEach(c => {
-
       c.addEventListener('click', () => {
-
         switchBusiness(c.dataset.biz);
-
         $('introPage')?.classList.add('dismissed');
-
       });
-
     });
-
-
 
     const enterApp = () => $('introPage')?.classList.add('dismissed');
-
     $('introEnterBtn')?.addEventListener('click', enterApp);
-
     $('introStartBtn')?.addEventListener('click', enterApp);
-
     $('reopenIntroBtn')?.addEventListener('click', () => {
-
       if ($('introPage')) { $('introPage').scrollTop = 0; $('introPage').classList.remove('dismissed'); }
-
     });
-
     $('introLangBtn')?.addEventListener('click', () => applyLang(currentLang() === 'my' ? 'en' : 'my'));
-
     $('langSelect')?.addEventListener('change', e => applyLang(e.target.value));
-
-    $('themeBtn')?.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'));
-
-
+    $('themeSelect')?.addEventListener('change', e => applyTheme(e.target.value));
+    $('logoVariantSelect')?.addEventListener('change', e => applyLogoVariant(e.target.value));
+    $('introThemeBtn')?.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+    });
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      const onOsTheme = () => {
+        if ((document.documentElement.dataset.themeMode || 'auto') === 'auto') applyTheme('auto');
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onOsTheme);
+      else if (mq.addListener) mq.addListener(onOsTheme);
+    }
 
     $('branchSelect')?.addEventListener('change', e => switchBranch(e.target.value));
-
     $('manageBranchesBtn')?.addEventListener('click', () => {
-
       renderBranchModalList();
-
       $('branchModal').classList.remove('hidden');
-
     });
-
     $('closeBranchModal')?.addEventListener('click', () => $('branchModal').classList.add('hidden'));
-
     $('addBranchForm')?.addEventListener('submit', e => {
-
       e.preventDefault();
-
       const val = $('newBranchInput').value.trim();
-
       if (!val) return;
-
       if (!db.branches.includes(val)) db.branches.push(val);
-
       saveState();
-
       $('newBranchInput').value = '';
-
       renderBranchModalList();
-
       switchBranch(branchSlug(val));
-
     });
-
-
 
     $('globalAssigneeFilter')?.addEventListener('change', renderAll);
-
-    $('topManageStaffBtn')?.addEventListener('click', openTeamManager);
-
-    $('manageTeamBtn')?.addEventListener('click', openTeamManager);
-
-    $('nlQuickAddStaffBtn')?.addEventListener('click', openTeamManager);
-
-    $('drawerQuickAddStaffBtn')?.addEventListener('click', openTeamManager);
-
-
-
     $('globalCalToggleBtn')?.addEventListener('click', () => {
-
       $('globalCalPanel').classList.toggle('hidden');
-
       renderGlobalCalendar();
-
     });
-
-
 
     $('openNewLeadBtn')?.addEventListener('click', openNewLeadModal);
-
     $('openNewLeadBtn2')?.addEventListener('click', openNewLeadModal);
-
     $('closeNewLeadBtn')?.addEventListener('click', () => $('newLeadModal').classList.add('hidden'));
-
     $('cancelNewLeadBtn')?.addEventListener('click', () => $('newLeadModal').classList.add('hidden'));
-
     $('nlPhone')?.addEventListener('input', e => checkDuplicatePhone(e.target.value));
 
-
-
     $('newLeadForm')?.addEventListener('submit', e => {
-
       e.preventDefault();
-
       const name = $('nlName').value.trim();
-
       const phone = $('nlPhone').value.trim();
-
       if (!name || !phone) return;
-
       const feeRaw = $('nlFee').value.trim();
-
       const feeNum = feeRaw === '' ? null : Math.max(0, Math.round(Number(feeRaw) || 0));
-
       const newLd = {
-
         id: 'LD-' + String(db.nextId++).padStart(4, '0'),
-
         name, phone,
-
         program: $('nlProgram').value.trim(),
-
         batch: $('nlBatch').value.trim(),
-
         academic: BIZ_CONFIG[activeBiz].hasAcademic ? $('nlAcademic').value.trim() : '',
-
         stage: 'New Lead',
-
         assignee: $('nlAssignee').value || 'Unassigned',
-
         priority: $('nlPriority').value || 'Warm',
-
         fee: feeNum,
-
         payStatus: 'Unpaid',
-
         paidAmount: 0,
-
         payments: [],
-
         lostReason: '',
-
         source: $('nlSource').value || 'Facebook',
-
         createdAt: todayStr(),
-
         notes: $('nlNote').value.trim(),
-
         activities: [{
-
           id: 'ACT-' + (db.nextId++),
-
           type: 'Created',
-
           text: $('nlNote').value.trim() || 'New lead created',
-
           at: new Date().toISOString().replace('T', ' ').slice(0, 16)
-
         }]
-
       };
-
       db.leads.unshift(newLd);
-
       saveState();
-
       $('newLeadModal').classList.add('hidden');
-
       renderAll();
-
       toast('New lead added');
-
     });
-
-
 
     $('closeDrawerBtn')?.addEventListener('click', closeDrawer);
-
     $('leadDrawerOverlay')?.addEventListener('click', e => { if (e.target === $('leadDrawerOverlay')) closeDrawer(); });
 
-
-
     $('drawerEditForm')?.addEventListener('submit', e => {
-
       e.preventDefault();
-
       const ld = db.leads.find(x => x.id === $('editLeadId').value);
-
       if (!ld) return;
-
       ld.name = $('editLeadName').value.trim() || ld.name;
-
       ld.phone = $('editLeadPhone').value.trim() || ld.phone;
-
       ld.program = $('editLeadProgram').value.trim();
-
       ld.batch = $('editLeadBatch').value.trim();
-
       ld.academic = BIZ_CONFIG[activeBiz].hasAcademic ? $('editLeadAcademic').value.trim() : '';
-
       ld.stage = $('editLeadStage').value;
-
       ld.assignee = $('editLeadAssignee').value || 'Unassigned';
-
       ld.priority = $('editLeadPriority').value;
-
       const fRaw = $('editLeadFee').value.trim();
-
       ld.fee = fRaw === '' ? null : Math.max(0, Math.round(Number(fRaw) || 0));
-
       ld.payStatus = $('editLeadPayStatus').value;
-
       ld.paidAmount = Math.max(0, Math.round(Number($('editLeadPaidAmt').value) || 0));
-
       ld.lostReason = ld.stage === 'Lost' ? $('editLeadLostReason').value : '';
-
       ld.notes = $('editLeadNotes').value.trim();
-
       addLeadActivity(ld, 'Updated', `Saved changes (${ld.stage} · ${ld.payStatus})`);
-
       saveState();
-
       closeDrawer();
-
       renderAll();
-
       toast('Lead updated');
-
     });
-
-
 
     $('addInstallmentBtn')?.addEventListener('click', () => {
-
       const ld = db.leads.find(x => x.id === $('editLeadId').value);
-
-      const amt = Math.max(0, Math.round(Number($('newPayAmountInput').value) || 0));
-
+      const amt = Math.max(0, Math.round(Number($('newInstallmentAmt').value) || 0));
+      const note = $('newInstallmentNote').value.trim() || 'Installment Payment';
       if (!ld || amt <= 0) return;
-
       if (!Array.isArray(ld.payments)) ld.payments = [];
-
-      const note = $('newPayNoteInput').value.trim() || 'Installment';
-
       ld.payments.unshift({ date: todayStr(), amount: amt, note });
-
       ld.paidAmount = (Number(ld.paidAmount) || 0) + amt;
-
       if (ld.fee != null && ld.fee > 0 && ld.paidAmount >= ld.fee) ld.payStatus = 'Full Paid';
-
       else ld.payStatus = 'Deposit Paid';
-
       $('editLeadPaidAmt').value = String(ld.paidAmount);
-
       $('editLeadPayStatus').value = ld.payStatus;
-
-      $('newPayAmountInput').value = '';
-
-      $('newPayNoteInput').value = '';
-
-      addLeadActivity(ld, 'Payment', `Received ${money(amt)} (${note})`);
-
+      $('newInstallmentAmt').value = '';
+      $('newInstallmentNote').value = '';
+      addLeadActivity(ld, 'Payment', `Recorded ${money(amt)} (${note})`);
       saveState();
-
       renderDrawerPayments(ld);
-
       renderDrawerActivities(ld);
-
       renderAll();
-
-      toast(`Logged payment: ${money(amt)}`);
-
+      toast(`Payment ${money(amt)} logged`);
     });
-
-
 
     $('deleteLeadBtn')?.addEventListener('click', () => {
-
       const id = $('editLeadId').value;
-
       db.leads = db.leads.filter(x => x.id !== id);
-
       selectedLeadIds.delete(id);
-
       saveState();
-
       closeDrawer();
-
       renderAll();
-
       toast('Lead deleted');
-
     });
-
-
 
     $('addDrawerActivityBtn')?.addEventListener('click', () => {
-
       const ld = db.leads.find(x => x.id === $('editLeadId').value);
-
       const txt = $('newActivityNoteInput').value.trim();
-
       if (!ld || !txt) return;
-
       addLeadActivity(ld, 'Follow-up', txt);
-
       $('newActivityNoteInput').value = '';
-
       saveState();
-
       renderDrawerActivities(ld);
-
     });
-
-
 
     $('closeLostModal')?.addEventListener('click', () => $('lostModal').classList.add('hidden'));
-
     $('cancelLostModal')?.addEventListener('click', () => $('lostModal').classList.add('hidden'));
-
     $('confirmLostBtn')?.addEventListener('click', () => {
-
       const ld = db.leads.find(x => x.id === $('lostTargetId').value);
-
       if (!ld) return;
-
       const reason = $('lostReasonSelect').value;
-
       ld.stage = 'Lost';
-
       ld.lostReason = reason;
-
       addLeadActivity(ld, 'Lost', `Reason: ${reason}`);
-
       saveState();
-
       $('lostModal').classList.add('hidden');
-
       renderAll();
-
       toast(`${ld.name} marked Lost`);
-
     });
-
-
 
     for (const id of ['pipeSearch', 'pipePriorityFilter', 'showClosedOnBoard']) {
-
       $(id)?.addEventListener(id === 'pipeSearch' ? 'input' : 'change', renderPipeline);
-
     }
-
     for (const id of ['leadSearch', 'leadStageFilter', 'leadPayFilter']) {
-
       $(id)?.addEventListener(id === 'leadSearch' ? 'input' : 'change', renderLeadsTable);
-
     }
-
-
 
     $('selectAllLeadsChk')?.addEventListener('change', e => {
-
-      if (e.target.checked) db.leads.filter(passesGlobalFilters).forEach(l => selectedLeadIds.add(l.id));
-
-      else selectedLeadIds.clear();
-
-      renderLeadsTable();
-
+      const check = e.target.checked;
+      document.querySelectorAll('.lead-row-chk').forEach(c => {
+        c.checked = check;
+        if (check) selectedLeadIds.add(c.dataset.chkid);
+        else selectedLeadIds.delete(c.dataset.chkid);
+      });
+      updateBulkBar();
     });
-
-    $('clearBulkSelectBtn')?.addEventListener('click', () => {
-
-      selectedLeadIds.clear();
-
-      if ($('selectAllLeadsChk')) $('selectAllLeadsChk').checked = false;
-
-      renderLeadsTable();
-
-    });
-
     $('applyBulkAssignBtn')?.addEventListener('click', () => {
-
       const targetStaff = $('bulkAssigneeSelect').value;
-
       if (!targetStaff || selectedLeadIds.size === 0) return;
-
       db.leads.forEach(l => {
-
         if (selectedLeadIds.has(l.id)) {
-
           l.assignee = targetStaff;
-
           addLeadActivity(l, 'Assigned', `Bulk assigned to ${targetStaff}`);
-
         }
-
       });
-
-      saveState();
-
-      toast(`Assigned ${selectedLeadIds.size} lead(s) to ${targetStaff}`);
-
       selectedLeadIds.clear();
-
       if ($('selectAllLeadsChk')) $('selectAllLeadsChk').checked = false;
-
-      renderAll();
-
+      saveState(); renderAll();
+      toast(`Assigned to ${targetStaff}`);
     });
-
     $('applyBulkStageBtn')?.addEventListener('click', () => {
-
-      const targetSt = $('bulkStageSelect').value;
-
-      if (!targetSt || selectedLeadIds.size === 0) return;
-
+      const targetStage = $('bulkStageSelect').value;
+      if (!targetStage || selectedLeadIds.size === 0) return;
       db.leads.forEach(l => {
-
         if (selectedLeadIds.has(l.id)) {
-
-          l.stage = targetSt;
-
-          addLeadActivity(l, 'Stage', `Bulk moved to ${targetSt}`);
-
+          l.stage = targetStage;
+          addLeadActivity(l, 'Stage', `Bulk updated stage to ${targetStage}`);
         }
-
       });
-
-      saveState();
-
-      toast(`Moved ${selectedLeadIds.size} lead(s) to ${targetSt}`);
-
       selectedLeadIds.clear();
-
       if ($('selectAllLeadsChk')) $('selectAllLeadsChk').checked = false;
-
-      renderAll();
-
+      saveState(); renderAll();
+      toast(`Updated stage to ${targetStage}`);
     });
-
-
 
     $('openNewActivityBtn')?.addEventListener('click', () => {
-
       const sel = $('actLeadSelect');
-
       sel.innerHTML = db.leads.map(l => `<option value="${esc(l.id)}">${esc(l.name)} (${esc(l.phone)})</option>`).join('');
-
       $('actDueDate').value = todayStr();
-
       $('actNote').value = '';
-
       $('newActModal').classList.remove('hidden');
-
     });
-
     $('closeNewActModal')?.addEventListener('click', () => $('newActModal').classList.add('hidden'));
-
     $('cancelNewActModal')?.addEventListener('click', () => $('newActModal').classList.add('hidden'));
-
     $('newActForm')?.addEventListener('submit', e => {
-
       e.preventDefault();
-
       const ld = db.leads.find(x => x.id === $('actLeadSelect').value);
-
       if (!ld) return;
-
       db.activities.unshift({
-
         id: 'TSK-' + (db.nextId++),
-
         leadId: ld.id,
-
         leadName: ld.name,
-
         phone: ld.phone,
-
         type: $('actType').value,
-
         dueDate: $('actDueDate').value || todayStr(),
-
         note: $('actNote').value.trim(),
-
         done: false
-
       });
-
       saveState();
-
       $('newActModal').classList.add('hidden');
-
       renderAll();
-
       toast('Follow-up scheduled');
-
     });
-
     $('actStatusFilter')?.addEventListener('change', renderActivities);
-
     $('actSearch')?.addEventListener('input', renderActivities);
 
-
-
     $('openNewQuoteBtn')?.addEventListener('click', () => {
-
       const sel = $('quoteLeadSelect');
-
       sel.innerHTML = db.leads.map(l => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join('');
-
       $('quoteTitle').value = '';
-
       $('quoteAmount').value = '';
-
       $('newQuoteModal').classList.remove('hidden');
-
     });
-
     $('closeNewQuoteModal')?.addEventListener('click', () => $('newQuoteModal').classList.add('hidden'));
-
     $('cancelNewQuoteModal')?.addEventListener('click', () => $('newQuoteModal').classList.add('hidden'));
-
     $('newQuoteForm')?.addEventListener('submit', e => {
-
       e.preventDefault();
-
       const ld = db.leads.find(x => x.id === $('quoteLeadSelect').value);
-
       if (!ld) return;
-
       db.quotations.unshift({
-
         id: 'QT-' + String(db.nextId++).padStart(3, '0'),
-
         date: todayStr(),
-
         leadId: ld.id,
-
         leadName: ld.name,
-
         title: $('quoteTitle').value.trim(),
-
         amount: Math.max(0, Math.round(Number($('quoteAmount').value) || 0)),
-
         status: $('quoteStatus').value
-
       });
-
       saveState();
-
       $('newQuoteModal').classList.add('hidden');
-
       renderAll();
-
       toast('Quotation created');
-
     });
-
-
-
-    $('closePrintQuoteModal')?.addEventListener('click', () => $('printQuoteModal').classList.add('hidden'));
-
-    $('triggerPrintQuoteBtn')?.addEventListener('click', () => window.print());
-
-
+    $('closeQuotePreviewModal')?.addEventListener('click', () => $('quotePreviewModal').classList.add('hidden'));
+    $('printQuoteBtn')?.addEventListener('click', () => window.print());
 
     const openCsvModal = () => { $('csvPasteArea').value = ''; $('importCsvModal').classList.remove('hidden'); };
-
     $('openImportCsvBtn')?.addEventListener('click', openCsvModal);
-
     $('openImportCsvBtn2')?.addEventListener('click', openCsvModal);
-
     $('closeImportCsvModal')?.addEventListener('click', () => $('importCsvModal').classList.add('hidden'));
-
     $('cancelImportCsvModal')?.addEventListener('click', () => $('importCsvModal').classList.add('hidden'));
-
     $('csvFileInput')?.addEventListener('change', async e => {
-
       const f = e.target.files && e.target.files[0];
-
       if (!f) return;
-
       $('csvPasteArea').value = await f.text();
-
     });
-
     $('runImportCsvBtn')?.addEventListener('click', () => {
-
       const lines = $('csvPasteArea').value.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-
       let added = 0, skipped = 0;
-
       for (const line of lines) {
-
         const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
-
         const name = cols[0] || '';
-
         const phone = cols[1] || '';
-
         if (!name || !phone || /^name$/i.test(name)) continue;
-
         if (db.leads.some(l => normPhone(l.phone) === normPhone(phone))) { skipped++; continue; }
-
         const feeVal = cols[5] && !isNaN(Number(cols[5])) ? Number(cols[5]) : null;
-
         db.leads.unshift({
-
           id: 'LD-' + String(db.nextId++).padStart(4, '0'),
-
           name, phone,
-
           program: cols[2] || '',
-
           batch: cols[3] || '',
-
           academic: BIZ_CONFIG[activeBiz].hasAcademic ? (cols[4] || '') : '',
-
           stage: 'New Lead',
-
           assignee: db.team[0] || 'Unassigned',
-
           priority: 'Warm',
-
           fee: feeVal,
-
           payStatus: 'Unpaid',
-
           paidAmount: 0,
-
           payments: [],
-
           lostReason: '',
-
           source: 'CSV Import',
-
           createdAt: todayStr(),
-
           notes: 'Imported via CSV',
-
           activities: []
-
         });
-
         added++;
-
       }
-
       saveState();
-
       $('importCsvModal').classList.add('hidden');
-
       renderAll();
-
       toast(`Imported ${added} lead(s)${skipped ? `, skipped ${skipped} duplicate(s)` : ''}`);
-
     });
-
-
 
     $('exportLeadsCsvBtn')?.addEventListener('click', () => {
-
       const headers = ['ID', 'Name', 'Phone', 'Program', 'Batch', 'Academic/Intake', 'Stage', 'Assigned To', 'Fee MMK', 'Payment Status', 'Paid MMK', 'Lost Reason', 'Created'];
-
       const csvRows = [headers, ...db.leads.map(l => [
-
         l.id, l.name, l.phone, l.program || '', l.batch || '', l.academic || '',
-
         l.stage, l.assignee || '', l.fee ?? '', l.payStatus || 'Unpaid', l.paidAmount || 0,
-
         l.lostReason || '', l.createdAt || ''
-
       ])];
-
       const csv = '\uFEFF' + csvRows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
-
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-
       const url = URL.createObjectURL(blob);
-
       const a = document.createElement('a'); a.href = url; a.download = `ideathit-crm-${activeBiz}-${activeBranch}.csv`;
-
       document.body.appendChild(a); a.click(); a.remove();
-
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-
     });
-
-
 
     $('resetDemoBtn')?.addEventListener('click', () => {
-
       const brLabel = activeBranch === 'main' ? 'Main Branch' : activeBranch;
-
       db = seedBranchData(activeBiz, brLabel);
-
       selectedLeadIds.clear();
-
       saveState();
-
       refreshBranchSelect();
-
       refreshAssigneeSelects();
-
       renderAll();
-
       toast('Demo data reset');
-
     });
 
-
-
+    $('manageTeamBtn')?.addEventListener('click', openTeamModal);
+    $('headerManageStaffBtn')?.addEventListener('click', openTeamModal);
+    $('nlQuickAddStaffBtn')?.addEventListener('click', openTeamModal);
+    $('drawerQuickAddStaffBtn')?.addEventListener('click', openTeamModal);
     $('closeTeamModal')?.addEventListener('click', () => $('teamModal').classList.add('hidden'));
-
     $('addTeamMemberForm')?.addEventListener('submit', e => {
-
       e.preventDefault();
-
       const nm = $('newTeamMemberName').value.trim();
-
       if (!nm) return;
-
       if (!db.team.includes(nm)) db.team.push(nm);
-
       saveState();
-
       $('newTeamMemberName').value = '';
-
       renderTeamList();
-
       refreshAssigneeSelects();
-
+      if ($('nlAssignee')) $('nlAssignee').value = nm;
+      if ($('editLeadAssignee')) $('editLeadAssignee').value = nm;
       renderAll();
-
-      toast(`Added ${nm}`);
-
+      toast(`Added "${nm}"`);
     });
-
-
 
     document.addEventListener('keydown', e => {
-
       if (e.key === 'Escape') {
-
         closeDrawer();
-
-        for (const id of ['newLeadModal', 'lostModal', 'newActModal', 'newQuoteModal', 'printQuoteModal', 'importCsvModal', 'teamModal', 'branchModal']) {
-
+        for (const id of ['newLeadModal', 'lostModal', 'newActModal', 'newQuoteModal', 'quotePreviewModal', 'importCsvModal', 'teamModal', 'branchModal']) {
           $(id)?.classList.add('hidden');
-
         }
-
       }
-
     });
-
   }
-
-
 
   function renderTeamList() {
-
     const box = $('teamListBox');
-
     if (!box) return;
-
-    box.innerHTML = db.team.length ? db.team.map(m => {
-
-      const leadCnt = db.leads.filter(l => l.assignee === m).length;
-
-      return `
-
-        <div class="activity-item">
-
-          <div>
-
-            <b>👤 ${esc(m)}</b>
-
-            <small>${leadCnt} assigned lead${leadCnt === 1 ? '' : 's'}</small>
-
-          </div>
-
-          <div class="actions">
-
-            <button type="button" class="btn small" data-renameteam="${esc(m)}">✎ Rename</button>
-
-            <button type="button" class="btn small danger" data-remteam="${esc(m)}">Remove</button>
-
-          </div>
-
+    box.innerHTML = db.team.length ? db.team.map((m, i) => `
+      <div class="activity-item">
+        <div>
+          <b>👤 ${esc(m)}</b>
+          <small>${db.leads.filter(l => l.assignee === m).length} assigned lead(s)</small>
         </div>
-
-      `;
-
-    }).join('') : '<div class="empty">No staff added yet.</div>';
-
-
+        <div class="actions">
+          <button type="button" class="btn small" data-renameteam="${i}}">✎ Rename</button>
+          <button type="button" class="btn small danger" data-remteam="${i}">✕ Remove</button>
+        </div>
+      </div>
+    `).join('') : '<div class="empty">No staff added yet.</div>';
 
     box.querySelectorAll('[data-renameteam]').forEach(btn => {
-
       btn.onclick = () => {
-
-        const oldName = btn.dataset.renameteam;
-
-        const nextName = prompt('Rename staff member:', oldName);
-
-        const trimmed = (nextName || '').trim();
-
-        if (!trimmed || trimmed === oldName) return;
-
-        db.team = db.team.map(x => x === oldName ? trimmed : x);
-
-        db.leads.forEach(l => { if (l.assignee === oldName) l.assignee = trimmed; });
-
-        saveState();
-
-        renderTeamList();
-
-        refreshAssigneeSelects();
-
-        renderAll();
-
-        toast(`Renamed to ${trimmed}`);
-
+        const idx = Number(btn.dataset.renameteam);
+        const oldName = db.team[idx];
+        const nextName = prompt('Rename staff / counselor:', oldName);
+        if (!nextName || !nextName.trim() || nextName.trim() === oldName) return;
+        const clean = nextName.trim();
+        db.team[idx] = clean;
+        db.leads.forEach(l => { if (l.assignee === oldName) l.assignee = clean; });
+        saveState(); renderTeamList(); refreshAssigneeSelects(); renderAll();
+        toast(`Renamed to "${clean}"`);
       };
-
     });
-
-
 
     box.querySelectorAll('[data-remteam]').forEach(btn => {
-
       btn.onclick = () => {
-
-        const target = btn.dataset.remteam;
-
-        db.team = db.team.filter(x => x !== target);
-
-        db.leads.forEach(l => { if (l.assignee === target) l.assignee = 'Unassigned'; });
-
-        saveState();
-
-        renderTeamList();
-
-        refreshAssigneeSelects();
-
-        renderAll();
-
-        toast(`Removed ${target} (leads moved to Unassigned)`);
-
+        const idx = Number(btn.dataset.remteam);
+        const removed = db.team[idx];
+        db.team.splice(idx, 1);
+        db.leads.forEach(l => { if (l.assignee === removed) l.assignee = 'Unassigned'; });
+        saveState(); renderTeamList(); refreshAssigneeSelects(); renderAll();
+        toast(`Removed "${removed}" (leads moved to Unassigned)`);
       };
-
     });
-
   }
-
-
 
   function renderBranchModalList() {
-
     const box = $('branchListBox');
-
     if (!box) return;
-
     box.innerHTML = db.branches.map(b => {
-
       const slug = b === 'Main Branch' ? 'main' : branchSlug(b);
-
       const isCur = slug === activeBranch;
-
       return `
-
         <div class="activity-item">
-
           <div><b>🏪 ${esc(b)}</b><small>${isCur ? 'Active Branch' : 'Branch'}</small></div>
-
           ${!isCur ? `<button type="button" class="btn small primary" data-pickbr="${esc(slug)}">Switch</button>` : '<span class="badge green">ACTIVE</span>'}
-
         </div>
-
       `;
-
     }).join('');
-
     box.querySelectorAll('[data-pickbr]').forEach(btn => {
-
       btn.onclick = () => { switchBranch(btn.dataset.pickbr); $('branchModal').classList.add('hidden'); };
-
     });
-
   }
 
-
-
   document.addEventListener('DOMContentLoaded', () => {
-
     try {
-
       const savedBiz = localStorage.getItem('ideathit_crm_biz');
-
       if (savedBiz && BIZ_CONFIG[savedBiz]) activeBiz = savedBiz;
-
     } catch (_) {}
-
     db = loadState(activeBiz, activeBranch);
-
     if ($('bizSelect')) $('bizSelect').value = activeBiz;
-
     document.querySelectorAll('.biz-card').forEach(c => c.classList.toggle('active', c.dataset.biz === activeBiz));
-
     refreshBranchSelect();
-
     refreshAssigneeSelects();
-
     applyBizFieldLabels();
-
     wireEvents();
-
     try {
-
-      applyTheme(localStorage.getItem('ideathit_crm_theme') || 'dark');
-
+      applyLogoVariant(localStorage.getItem('ideathit_crm_logo_variant') || 'adaptive');
+      applyTheme(localStorage.getItem('ideathit_crm_theme') || 'auto');
       applyLang(localStorage.getItem('ideathit_crm_lang') || 'en');
-
     } catch (_) {
-
       applyTheme('dark');
-
       applyLang('en');
-
     }
-
     showPage('pipeline');
-
   });
-
 })();
-
 </script>
-
 </body>
-
 </html>
