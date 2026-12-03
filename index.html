@@ -535,6 +535,50 @@ body, .sidebar, .top, .metric, .panel, .kanban-col, .lead-card, .drawer, .dialog
 :root[data-theme="light"] .badge.gray{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
 
 
+
+/* Mobile Pipeline UX Fix */
+.kanban-board.show-closed-board{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.pipe-mobile-tabs{display:none}
+
+@media(max-width:780px){
+  .pipe-mobile-tabs{
+    display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;padding:2px 0 8px;margin-bottom:6px;
+  }
+  .pipe-mobile-tabs::-webkit-scrollbar{display:none}
+  .pipe-mtab{
+    border:1px solid var(--line-strong);background:var(--panel2);color:var(--muted);
+    border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:700;
+    white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;gap:6px;
+    min-height:34px;
+  }
+  .pipe-mtab.active{
+    background:linear-gradient(135deg,var(--accent),var(--accent-2));
+    color:#ffffff;border-color:var(--accent);
+  }
+  .pipe-mtab .mtab-cnt{
+    background:rgba(255,255,255,.16);padding:1px 6px;border-radius:999px;font-size:10.5px;
+  }
+  .kanban-board, .kanban-board.show-closed-board{
+    display:flex;flex-direction:row;flex-wrap:nowrap;
+    overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    gap:10px;padding-bottom:8px;
+  }
+  .kanban-board.single-col-mode{display:grid;grid-template-columns:1fr;overflow-x:visible;scroll-snap-type:none}
+  .kanban-col{
+    flex:0 0 88vw;max-width:360px;scroll-snap-align:start;
+    padding:11px;border-radius:14px;
+  }
+  .kanban-board.single-col-mode .kanban-col{flex:none;max-width:none;width:100%}
+  .kanban-board.single-col-mode .kanban-col:not(.active-mobile-col){display:none}
+  .lead-card{padding:12px;border-radius:12px}
+  .lead-name{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.4}
+  .lead-program,.lead-batch{white-space:normal;line-height:1.4}
+  .lead-card-foot{justify-content:space-between;gap:8px}
+  .lead-outcome-bar{gap:6px;margin-top:9px}
+  .lead-outcome-bar .btn{min-height:34px;padding:6px 8px;font-size:11.5px}
+}
+
 /* Thorough Mobile Responsive Polish */
 html, body{max-width:100%;overflow-x:clip}
 .shell, .main, .panel, .section{max-width:100%}
@@ -1721,9 +1765,43 @@ html[lang="my"] body{font-family:'Noto Sans Myanmar',Inter,system-ui,sans-serif;
     const board = $('kanbanBoard');
     if (!board) return;
 
-    board.style.gridTemplateColumns = showClosed
-      ? 'repeat(auto-fit, minmax(240px, 1fr))'
-      : 'repeat(4, minmax(0, 1fr))';
+    board.style.gridTemplateColumns = '';
+    board.classList.toggle('show-closed-board', showClosed);
+
+    let tabBar = document.getElementById('pipeMobileTabs');
+    if (!tabBar) {
+      tabBar = document.createElement('div');
+      tabBar.id = 'pipeMobileTabs';
+      tabBar.className = 'pipe-mobile-tabs';
+      board.parentNode.insertBefore(tabBar, board);
+    }
+    if (!window._pipeMobileStage) window._pipeMobileStage = 'ALL';
+    if (window._pipeMobileStage !== 'ALL' && !stages.includes(window._pipeMobileStage)) {
+      window._pipeMobileStage = 'ALL';
+    }
+    const stageCounts = {};
+    stages.forEach(st => {
+      stageCounts[st] = db.leads.filter(l => {
+        if (l.stage !== st || !passesGlobalFilters(l)) return false;
+        if (prio !== 'All' && l.priority !== prio) return false;
+        if (q) {
+          const hay = `${l.name} ${l.phone} ${l.program} ${l.batch} ${l.academic} ${l.assignee}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      }).length;
+    });
+    const totalFiltered = Object.values(stageCounts).reduce((a,b) => a+b, 0);
+    tabBar.innerHTML =
+      `<button type="button" class="pipe-mtab ${window._pipeMobileStage === 'ALL' ? 'active' : ''}" data-mtab="ALL">All <span class="mtab-cnt">${totalFiltered}</span></button>` +
+      stages.map(st => `<button type="button" class="pipe-mtab ${window._pipeMobileStage === st ? 'active' : ''}" data-mtab="${esc(st)}">${esc(st)} <span class="mtab-cnt">${stageCounts[st] || 0}</span></button>`).join('');
+    tabBar.querySelectorAll('[data-mtab]').forEach(b => {
+      b.onclick = () => {
+        window._pipeMobileStage = b.dataset.mtab;
+        renderPipeline();
+      };
+    });
+    board.classList.toggle('single-col-mode', window._pipeMobileStage !== 'ALL');
 
     board.innerHTML = stages.map((st, idx) => {
       const meta = STAGE_META[st] || { color: '#94a0b8', badge: 'gray' };
@@ -1740,8 +1818,9 @@ html[lang="my"] body{font-family:'Noto Sans Myanmar',Inter,system-ui,sans-serif;
 
       const nextStage = idx < ACTIVE_STAGES.length - 1 ? ACTIVE_STAGES[idx + 1] : null;
 
+      const isMobActive = window._pipeMobileStage === 'ALL' || window._pipeMobileStage === st;
       return `
-        <div class="kanban-col">
+        <div class="kanban-col ${isMobActive ? 'active-mobile-col' : ''}">
           <div class="kanban-col-head">
             <div class="kanban-col-title">
               <span class="col-dot" style="background:${meta.color}"></span>
