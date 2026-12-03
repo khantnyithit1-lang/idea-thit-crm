@@ -534,6 +534,100 @@ body, .sidebar, .top, .metric, .panel, .kanban-col, .lead-card, .drawer, .dialog
 :root[data-theme="light"] .badge.orange{background:#ffedd5;color:#c2410c;border-color:#fdba74}
 :root[data-theme="light"] .badge.gray{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
 
+
+/* Thorough Mobile Responsive Polish */
+html, body{max-width:100%;overflow-x:clip}
+.shell, .main, .panel, .section{max-width:100%}
+
+@media(max-width:900px){
+  .top{padding:12px 14px;gap:10px}
+  h1{font-size:18px}
+  .top-controls{width:100%;gap:7px}
+  .ctrl-pill, .branch-pill, .icon-toggle{height:38px;padding:0 10px;font-size:11.5px}
+  .ctrl-pill select, .branch-pill select{max-width:145px}
+}
+
+@media(max-width:780px){
+  .shell{display:block;min-height:100vh}
+  .sidebar{
+    position:sticky;top:0;z-index:40;height:auto;max-height:none;
+    padding:10px 12px;gap:10px;border-right:0;border-bottom:1px solid var(--line);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  }
+  .sidebar > .it-logo-lockup{gap:10px}
+  .it-logo-mark{width:36px;height:36px}
+  .it-wordmark-main{font-size:16px}
+  .nav{
+    display:flex;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;gap:6px;padding-bottom:2px;
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{
+    width:auto;padding:8px 11px;font-size:12px;flex-shrink:0;
+    border-radius:10px;min-height:36px;
+  }
+  .nav button:hover{transform:none}
+  .side-foot{
+    display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;
+    gap:6px;margin-top:0;padding-top:8px;border-top:1px solid var(--line);
+  }
+  .side-foot > .ctrl-pill{width:auto !important;height:32px;padding:0 8px;font-size:11px;gap:4px}
+  .side-foot > .ctrl-pill select{max-width:92px;font-size:11px}
+  .side-foot .btn.small{padding:6px 9px;font-size:11px;min-height:32px}
+  .side-cta{padding:7px 11px;font-size:11px;border-radius:9px;flex:1;min-width:110px}
+  .sidebar-tag{display:none}
+
+  .main{padding:12px 10px 44px}
+  .top{margin-bottom:12px;border-radius:14px;padding:11px 12px}
+  .top-controls{gap:6px}
+  .ctrl-pill, .branch-pill, .icon-toggle{height:34px;padding:0 8px;font-size:11px;border-radius:9px}
+  .ctrl-pill select, .branch-pill select{max-width:118px;font-size:11px}
+  .branch-manage-btn{padding:2px 6px;font-size:10.5px}
+  .pill{padding:5px 9px;font-size:10.5px}
+
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .metric,.panel{padding:14px;border-radius:14px}
+  .metric strong{font-size:18px}
+  .toolbar{gap:7px;margin-bottom:10px}
+  .search{min-width:100%;flex:1 1 100%}
+  .toolbar select, .toolbar .ctrl-pill{flex:1 1 auto;min-height:38px}
+  .btn{min-height:38px;display:inline-flex;align-items:center;justify-content:center}
+  .btn.small{min-height:32px}
+
+  .kanban-board{grid-template-columns:1fr;gap:12px}
+  .kanban-col{padding:10px;border-radius:14px}
+  .lead-card{padding:11px}
+  .lead-card-foot{gap:8px}
+
+  .table{min-width:640px}
+  .table th, .table td{padding:10px 10px;font-size:12px}
+
+  .overview-split{gap:12px}
+  .bar label{width:95px;font-size:11px}
+  .bar strong{width:84px;font-size:11px}
+
+  .overlay{padding:10px}
+  .dialog{padding:16px;border-radius:16px;max-height:90vh}
+  .drawer{width:100vw;padding:16px}
+  .fieldrow{grid-template-columns:1fr;gap:8px}
+
+  .intro-container{padding:14px 12px 44px}
+  .intro-topbar{padding:10px 12px;border-radius:14px;margin-bottom:18px}
+  .intro-hero{grid-template-columns:1fr;gap:16px;margin-bottom:18px}
+  .intro-hero p{font-size:13px;margin-bottom:14px}
+  .intro-card{padding:14px;border-radius:14px}
+  .biz-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .biz-card{padding:13px;border-radius:14px}
+}
+
+@media(max-width:480px){
+  .grid{grid-template-columns:1fr}
+  .biz-grid{grid-template-columns:1fr}
+  .ctrl-pill select, .branch-pill select{max-width:102px}
+  .intro-topbar .actions{width:100%;justify-content:space-between}
+  .intro-topbar .actions .btn{flex:1}
+}
+
 html[lang="my"] body{font-family:'Noto Sans Myanmar',Inter,system-ui,sans-serif;line-height:1.75}
 
 @media(max-width:1260px){.kanban-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
